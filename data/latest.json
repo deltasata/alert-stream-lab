@@ -1,0 +1,307 @@
+{
+ "window": {
+  "start_utc": "2026-11-27T00:00:00Z",
+  "end_utc": "2026-12-06T16:46:09Z",
+  "hours": 232.77,
+  "days": 10,
+  "shifted": true,
+  "days_skipped": 0,
+  "reached_min": true,
+  "note": "LSST is operating with limited capacity for maintenance, so reduced alerts: the window was moved back and/or widened.",
+  "rule": "the latest UTC day with enough alerts, widened by whole days until more than 100,000"
+ },
+ "counts": {
+  "A0": 118161,
+  "A": 156,
+  "B": 359,
+  "C": 1423
+ },
+ "units": {
+  "A0": "alerts",
+  "A": "objects",
+  "B": "objects",
+  "C": "alerts"
+ },
+ "routes": [
+  {
+   "step": "A0",
+   "route": "Pitt-Google (BigQuery) alert counts",
+   "count": 118161,
+   "unit": "alerts",
+   "seconds": 8.38,
+   "status": "ok"
+  },
+  {
+   "step": "A",
+   "route": "Lasair + Sherlock",
+   "count": 156,
+   "unit": "objects",
+   "seconds": 3.07,
+   "status": "ok",
+   "requests": 1
+  },
+  {
+   "step": "B",
+   "route": "Pitt-Google (BigQuery), Method 1 (object positions), pairs",
+   "count": 359,
+   "unit": "objects",
+   "seconds": 6.59,
+   "status": "ok"
+  },
+  {
+   "step": "C",
+   "route": "light curves, Pitt-Google",
+   "count": 1423,
+   "unit": "alerts",
+   "seconds": 3.12,
+   "status": "ok"
+  }
+ ],
+ "categories": [
+  {
+   "name": "asteroid (solar-system) alerts",
+   "count": 15467,
+   "unit": "alerts",
+   "group": "kind",
+   "source": "Pitt-Google (BigQuery)"
+  },
+  {
+   "name": "u band",
+   "count": 7088,
+   "unit": "alerts",
+   "group": "band",
+   "source": "Pitt-Google (BigQuery)"
+  },
+  {
+   "name": "g band",
+   "count": 19282,
+   "unit": "alerts",
+   "group": "band",
+   "source": "Pitt-Google (BigQuery)"
+  },
+  {
+   "name": "r band",
+   "count": 45210,
+   "unit": "alerts",
+   "group": "band",
+   "source": "Pitt-Google (BigQuery)"
+  },
+  {
+   "name": "i band",
+   "count": 30755,
+   "unit": "alerts",
+   "group": "band",
+   "source": "Pitt-Google (BigQuery)"
+  },
+  {
+   "name": "z band",
+   "count": 15826,
+   "unit": "alerts",
+   "group": "band",
+   "source": "Pitt-Google (BigQuery)"
+  },
+  {
+   "name": "y band",
+   "count": 0,
+   "unit": "alerts",
+   "group": "band",
+   "source": "Pitt-Google (BigQuery)"
+  },
+  {
+   "name": "bogus",
+   "count": 8339,
+   "unit": "objects",
+   "group": "ALeRCE stamp classifier (beta)",
+   "source": "ALeRCE"
+  },
+  {
+   "name": "asteroid",
+   "count": 3252,
+   "unit": "objects",
+   "group": "ALeRCE stamp classifier (beta)",
+   "source": "ALeRCE"
+  },
+  {
+   "name": "AGN",
+   "count": 1524,
+   "unit": "objects",
+   "group": "ALeRCE stamp classifier (beta)",
+   "source": "ALeRCE"
+  },
+  {
+   "name": "VS",
+   "count": 363,
+   "unit": "objects",
+   "group": "ALeRCE stamp classifier (beta)",
+   "source": "ALeRCE"
+  },
+  {
+   "name": "SN",
+   "count": 158,
+   "unit": "objects",
+   "group": "ALeRCE stamp classifier (beta)",
+   "source": "ALeRCE"
+  }
+ ],
+ "set_a_by_sherlock_class": {
+  "SN": 80,
+  "ORPHAN": 71,
+  "UNCLEAR": 4,
+  "NT": 1
+ },
+ "set_b_detail": {
+  "objects": 359,
+  "set_a_objects_with_companion": 74,
+  "companions_outside_set_a": 203,
+  "set_a_objects_alone": 82,
+  "pairs": 228,
+  "groups_of_two_or_more": 67,
+  "largest_group": 7,
+  "radius_arcsec": 10.0,
+  "time_gap_days_max": 100.0,
+  "method": "Method 1 (object positions)"
+ },
+ "timings_s": {
+  "A0": 8.38,
+  "categories_alerce": 5.43,
+  "A": 3.07,
+  "B": 6.59,
+  "C": 3.12,
+  "total": 21.16
+ },
+ "forecast_full_alerts": {
+  "alerts": 1423,
+  "kind": "forecast (arithmetic on a measured rate), not downloaded",
+  "best": {
+   "route": "Babamul",
+   "seconds": 9.1,
+   "alerts_per_second": 156.4,
+   "based_on": "104,949 alerts in 671 s, measured 2026-11-15"
+  },
+  "others": [
+   {
+    "route": "Lasair",
+    "seconds": 11.3,
+    "alerts_per_second": 126.0,
+    "based_on": "104,940 alerts in 833 s, measured 2026-11-15"
+   }
+  ],
+  "note": "for a few hundred alerts the start-up of the connections, not the rate, sets the time; the forecast is then too low"
+ },
+ "daily_alerts": [
+  {
+   "date": "2026-11-23",
+   "alerts": null,
+   "in_window": false,
+   "skipped": false
+  },
+  {
+   "date": "2026-11-24",
+   "alerts": null,
+   "in_window": false,
+   "skipped": false
+  },
+  {
+   "date": "2026-11-25",
+   "alerts": null,
+   "in_window": false,
+   "skipped": false
+  },
+  {
+   "date": "2026-11-26",
+   "alerts": null,
+   "in_window": false,
+   "skipped": false
+  },
+  {
+   "date": "2026-11-27",
+   "alerts": 23404,
+   "in_window": true,
+   "skipped": false
+  },
+  {
+   "date": "2026-11-28",
+   "alerts": 3861,
+   "in_window": true,
+   "skipped": false
+  },
+  {
+   "date": "2026-11-29",
+   "alerts": null,
+   "in_window": true,
+   "skipped": false
+  },
+  {
+   "date": "2026-11-30",
+   "alerts": 5727,
+   "in_window": true,
+   "skipped": false
+  },
+  {
+   "date": "2026-12-01",
+   "alerts": 14362,
+   "in_window": true,
+   "skipped": false
+  },
+  {
+   "date": "2026-12-02",
+   "alerts": 2868,
+   "in_window": true,
+   "skipped": false
+  },
+  {
+   "date": "2026-12-03",
+   "alerts": null,
+   "in_window": true,
+   "skipped": false
+  },
+  {
+   "date": "2026-12-04",
+   "alerts": null,
+   "in_window": true,
+   "skipped": false
+  },
+  {
+   "date": "2026-12-05",
+   "alerts": null,
+   "in_window": true,
+   "skipped": false
+  },
+  {
+   "date": "2026-12-06",
+   "alerts": 67939,
+   "in_window": true,
+   "skipped": false
+  }
+ ],
+ "a0_source": "Pitt-Google (BigQuery)",
+ "notes": [],
+ "schema": 1,
+ "generated_utc": "2026-12-06T16:46:57Z",
+ "trigger": "scheduled",
+ "next_visitor_run_possible_utc": "2026-12-06T19:46:09Z",
+ "status": "ok",
+ "error": null,
+ "last_good_utc": "2026-12-06T16:46:38Z",
+ "next_run_utc": "2026-12-07T16:46:57Z",
+ "schedule": {
+  "automatic_every_hours": 24.0,
+  "min_hours_between_runs": 3.0,
+  "visitor_cheap_runs": "on click; up to 10 in 5 min"
+ },
+ "public_sources": [
+  {
+   "label": "Rubin alert production (Grafana)",
+   "url": "https://grafana.slac.stanford.edu/public-dashboards/26d8f1d4d48c40e9b9d9b490b43b7943",
+   "alert_values_sum_24h": 8444475,
+   "alert_servers_up": 12,
+   "alert_servers": 12,
+   "note": "read from the board's own panels: 'Alerts in plotting interval' summed over 24 h, and how many of the alert distribution servers report up",
+   "fetched_utc": "2026-12-06T16:46:59Z"
+  },
+  {
+   "label": "Fink nightly statistics (browser-readable)",
+   "url": "https://api.lsst.fink-portal.org/api/v1/statistics"
+  }
+ ]
+}

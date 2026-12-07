@@ -1,0 +1,4483 @@
+{
+ "schema": 1,
+ "generated_utc": "2026-12-06T16:46:38Z",
+ "box": {
+  "days": [
+   {
+    "date": "2026-11-30",
+    "alerts": 5727,
+    "enough": false
+   },
+   {
+    "date": "2026-12-01",
+    "alerts": 14362,
+    "enough": false
+   },
+   {
+    "date": "2026-12-02",
+    "alerts": 2868,
+    "enough": false
+   },
+   {
+    "date": "2026-12-03",
+    "alerts": null,
+    "enough": false
+   },
+   {
+    "date": "2026-12-04",
+    "alerts": null,
+    "enough": false
+   },
+   {
+    "date": "2026-12-05",
+    "alerts": null,
+    "enough": false
+   },
+   {
+    "date": "2026-12-06",
+    "alerts": 67939,
+    "enough": true
+   }
+  ],
+  "days_passed_over": 0,
+  "alerts_on_days_passed_over": 0,
+  "note": null
+ },
+ "window_choice": {
+  "start_on": [
+   "2026-10-30",
+   "2026-11-11",
+   "2026-11-12",
+   "2026-11-13",
+   "2026-11-14",
+   "2026-11-15",
+   "2026-12-06"
+  ],
+  "step_hours": 1,
+  "max_hours": 360,
+  "rule": "start on one of the latest days with enough alerts (last 45 days); any whole number of hours up to 360 (15 days)"
+ },
+ "alert_classes": {
+  "asteroid": "asteroid (solar-system object)",
+  "fainter_than_reference": "fainter than the reference image",
+  "dipole": "dipole in the difference image",
+  "satellite_glint": "satellite glint",
+  "reliability_ge_0_9": "Rubin reliability 0.9 or more",
+  "reliability_0_5_to_0_9": "Rubin reliability 0.5 to 0.9",
+  "reliability_lt_0_5": "Rubin reliability below 0.5",
+  "band_u": "u band",
+  "band_g": "g band",
+  "band_r": "r band",
+  "band_i": "i band",
+  "band_z": "z band",
+  "band_y": "y band"
+ },
+ "hourly": {
+  "start_utc": "2026-10-30T00:00:00Z",
+  "end_utc": "2026-12-06T16:46:38Z",
+  "source": "Pitt-Google (BigQuery)",
+  "unit": "alerts",
+  "hours_without_alerts": "absent from the list (zero alerts)",
+  "covers": "from the first day of the box up to now",
+  "latest_alert_utc": "2026-12-06T07:51:46Z",
+  "delay_note": "delay_median_s: median time from the middle of the exposure to the alert's publication time as recorded by Pitt-Google",
+  "hours": [
+   {
+    "hour_utc": "2026-10-30T00:00:00Z",
+    "alerts": 82732,
+    "visits": 47,
+    "asteroid": 18933,
+    "fainter_than_reference": 14752,
+    "dipole": 13060,
+    "satellite_glint": 9,
+    "reliability_ge_0_9": 30602,
+    "reliability_0_5_to_0_9": 52130,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 50616,
+    "band_i": 32116,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 164
+   },
+   {
+    "hour_utc": "2026-10-30T01:00:00Z",
+    "alerts": 128024,
+    "visits": 66,
+    "asteroid": 23865,
+    "fainter_than_reference": 21521,
+    "dipole": 18458,
+    "satellite_glint": 13,
+    "reliability_ge_0_9": 44846,
+    "reliability_0_5_to_0_9": 83178,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 54171,
+    "band_i": 73853,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 157
+   },
+   {
+    "hour_utc": "2026-10-30T02:00:00Z",
+    "alerts": 13107,
+    "visits": 9,
+    "asteroid": 74,
+    "fainter_than_reference": 3926,
+    "dipole": 2918,
+    "satellite_glint": 3,
+    "reliability_ge_0_9": 2752,
+    "reliability_0_5_to_0_9": 10355,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 6726,
+    "band_r": 0,
+    "band_i": 6381,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 314
+   },
+   {
+    "hour_utc": "2026-10-30T03:00:00Z",
+    "alerts": 25316,
+    "visits": 17,
+    "asteroid": 860,
+    "fainter_than_reference": 4917,
+    "dipole": 8441,
+    "satellite_glint": 1,
+    "reliability_ge_0_9": 6182,
+    "reliability_0_5_to_0_9": 19134,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 5234,
+    "band_r": 0,
+    "band_i": 20082,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 306
+   },
+   {
+    "hour_utc": "2026-10-30T04:00:00Z",
+    "alerts": 349,
+    "visits": 1,
+    "asteroid": 3,
+    "fainter_than_reference": 96,
+    "dipole": 75,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 57,
+    "reliability_0_5_to_0_9": 292,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 349,
+    "band_i": 0,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 157
+   },
+   {
+    "hour_utc": "2026-10-30T05:00:00Z",
+    "alerts": 1291,
+    "visits": 5,
+    "asteroid": 119,
+    "fainter_than_reference": 308,
+    "dipole": 169,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 465,
+    "reliability_0_5_to_0_9": 826,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 0,
+    "band_i": 1291,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 150
+   },
+   {
+    "hour_utc": "2026-10-30T06:00:00Z",
+    "alerts": 41,
+    "visits": 1,
+    "asteroid": 0,
+    "fainter_than_reference": 12,
+    "dipole": 11,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 6,
+    "reliability_0_5_to_0_9": 35,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 0,
+    "band_i": 41,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 150
+   },
+   {
+    "hour_utc": "2026-10-30T07:00:00Z",
+    "alerts": 1661,
+    "visits": 5,
+    "asteroid": 4,
+    "fainter_than_reference": 415,
+    "dipole": 323,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 309,
+    "reliability_0_5_to_0_9": 1352,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 0,
+    "band_i": 1661,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 156
+   },
+   {
+    "hour_utc": "2026-10-31T01:00:00Z",
+    "alerts": 293,
+    "visits": 3,
+    "asteroid": 2,
+    "fainter_than_reference": 75,
+    "dipole": 67,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 42,
+    "reliability_0_5_to_0_9": 251,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 293,
+    "band_i": 0,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 155
+   },
+   {
+    "hour_utc": "2026-10-31T02:00:00Z",
+    "alerts": 5533,
+    "visits": 4,
+    "asteroid": 36,
+    "fainter_than_reference": 1503,
+    "dipole": 837,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 1080,
+    "reliability_0_5_to_0_9": 4453,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 2704,
+    "band_i": 0,
+    "band_z": 2829,
+    "band_y": 0,
+    "delay_median_s": 168
+   },
+   {
+    "hour_utc": "2026-10-31T03:00:00Z",
+    "alerts": 10178,
+    "visits": 9,
+    "asteroid": 1964,
+    "fainter_than_reference": 1840,
+    "dipole": 1369,
+    "satellite_glint": 1,
+    "reliability_ge_0_9": 3847,
+    "reliability_0_5_to_0_9": 6331,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 0,
+    "band_i": 5796,
+    "band_z": 4382,
+    "band_y": 0,
+    "delay_median_s": 153
+   },
+   {
+    "hour_utc": "2026-10-31T04:00:00Z",
+    "alerts": 7784,
+    "visits": 8,
+    "asteroid": 197,
+    "fainter_than_reference": 2154,
+    "dipole": 1893,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 1834,
+    "reliability_0_5_to_0_9": 5950,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 3657,
+    "band_i": 0,
+    "band_z": 4127,
+    "band_y": 0,
+    "delay_median_s": 154
+   },
+   {
+    "hour_utc": "2026-10-31T05:00:00Z",
+    "alerts": 3297,
+    "visits": 4,
+    "asteroid": 273,
+    "fainter_than_reference": 822,
+    "dipole": 335,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 1129,
+    "reliability_0_5_to_0_9": 2168,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 0,
+    "band_i": 3297,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 152
+   },
+   {
+    "hour_utc": "2026-10-31T06:00:00Z",
+    "alerts": 205,
+    "visits": 2,
+    "asteroid": 2,
+    "fainter_than_reference": 75,
+    "dipole": 15,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 56,
+    "reliability_0_5_to_0_9": 149,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 48,
+    "band_i": 157,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 173
+   },
+   {
+    "hour_utc": "2026-10-31T07:00:00Z",
+    "alerts": 148,
+    "visits": 4,
+    "asteroid": 4,
+    "fainter_than_reference": 19,
+    "dipole": 8,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 109,
+    "reliability_0_5_to_0_9": 39,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 148,
+    "band_i": 0,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 176
+   },
+   {
+    "hour_utc": "2026-11-05T01:00:00Z",
+    "alerts": 202,
+    "visits": 2,
+    "asteroid": 0,
+    "fainter_than_reference": 120,
+    "dipole": 0,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 18,
+    "reliability_0_5_to_0_9": 184,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 202,
+    "band_r": 0,
+    "band_i": 0,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 170
+   },
+   {
+    "hour_utc": "2026-11-05T02:00:00Z",
+    "alerts": 1636,
+    "visits": 11,
+    "asteroid": 11,
+    "fainter_than_reference": 687,
+    "dipole": 46,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 319,
+    "reliability_0_5_to_0_9": 1317,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 453,
+    "band_r": 1183,
+    "band_i": 0,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 173
+   },
+   {
+    "hour_utc": "2026-11-05T04:00:00Z",
+    "alerts": 3720,
+    "visits": 12,
+    "asteroid": 354,
+    "fainter_than_reference": 1129,
+    "dipole": 33,
+    "satellite_glint": 9,
+    "reliability_ge_0_9": 1056,
+    "reliability_0_5_to_0_9": 2664,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 2771,
+    "band_i": 949,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 179
+   },
+   {
+    "hour_utc": "2026-11-05T05:00:00Z",
+    "alerts": 3629,
+    "visits": 6,
+    "asteroid": 2,
+    "fainter_than_reference": 1387,
+    "dipole": 196,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 837,
+    "reliability_0_5_to_0_9": 2792,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 2271,
+    "band_r": 2,
+    "band_i": 1356,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 162
+   },
+   {
+    "hour_utc": "2026-11-05T06:00:00Z",
+    "alerts": 1147,
+    "visits": 3,
+    "asteroid": 19,
+    "fainter_than_reference": 399,
+    "dipole": 44,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 330,
+    "reliability_0_5_to_0_9": 817,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 279,
+    "band_i": 868,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 175
+   },
+   {
+    "hour_utc": "2026-11-06T01:00:00Z",
+    "alerts": 34057,
+    "visits": 18,
+    "asteroid": 5325,
+    "fainter_than_reference": 4623,
+    "dipole": 2904,
+    "satellite_glint": 12,
+    "reliability_ge_0_9": 9968,
+    "reliability_0_5_to_0_9": 24089,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 0,
+    "band_i": 34057,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 169
+   },
+   {
+    "hour_utc": "2026-11-06T02:00:00Z",
+    "alerts": 8003,
+    "visits": 5,
+    "asteroid": 494,
+    "fainter_than_reference": 1817,
+    "dipole": 1279,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 1761,
+    "reliability_0_5_to_0_9": 6242,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 2199,
+    "band_i": 0,
+    "band_z": 5804,
+    "band_y": 0,
+    "delay_median_s": 156
+   },
+   {
+    "hour_utc": "2026-11-06T04:00:00Z",
+    "alerts": 2313,
+    "visits": 3,
+    "asteroid": 324,
+    "fainter_than_reference": 571,
+    "dipole": 305,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 1035,
+    "reliability_0_5_to_0_9": 1278,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 0,
+    "band_i": 490,
+    "band_z": 1823,
+    "band_y": 0,
+    "delay_median_s": 146
+   },
+   {
+    "hour_utc": "2026-11-06T05:00:00Z",
+    "alerts": 4870,
+    "visits": 4,
+    "asteroid": 2,
+    "fainter_than_reference": 1200,
+    "dipole": 1658,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 819,
+    "reliability_0_5_to_0_9": 4051,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 2618,
+    "band_i": 25,
+    "band_z": 2227,
+    "band_y": 0,
+    "delay_median_s": 155
+   },
+   {
+    "hour_utc": "2026-11-07T00:00:00Z",
+    "alerts": 22630,
+    "visits": 17,
+    "asteroid": 7079,
+    "fainter_than_reference": 4071,
+    "dipole": 3551,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 9410,
+    "reliability_0_5_to_0_9": 13220,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 10937,
+    "band_i": 11693,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 164
+   },
+   {
+    "hour_utc": "2026-11-07T01:00:00Z",
+    "alerts": 308,
+    "visits": 3,
+    "asteroid": 114,
+    "fainter_than_reference": 56,
+    "dipole": 36,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 109,
+    "reliability_0_5_to_0_9": 199,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 185,
+    "band_i": 0,
+    "band_z": 123,
+    "band_y": 0,
+    "delay_median_s": 166
+   },
+   {
+    "hour_utc": "2026-11-07T02:00:00Z",
+    "alerts": 9541,
+    "visits": 22,
+    "asteroid": 5010,
+    "fainter_than_reference": 2046,
+    "dipole": 60,
+    "satellite_glint": 1,
+    "reliability_ge_0_9": 4831,
+    "reliability_0_5_to_0_9": 4710,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 415,
+    "band_r": 7032,
+    "band_i": 2094,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 176
+   },
+   {
+    "hour_utc": "2026-11-07T04:00:00Z",
+    "alerts": 900,
+    "visits": 2,
+    "asteroid": 180,
+    "fainter_than_reference": 213,
+    "dipole": 17,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 434,
+    "reliability_0_5_to_0_9": 466,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 0,
+    "band_i": 900,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 160
+   },
+   {
+    "hour_utc": "2026-11-07T05:00:00Z",
+    "alerts": 463,
+    "visits": 2,
+    "asteroid": 0,
+    "fainter_than_reference": 204,
+    "dipole": 0,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 61,
+    "reliability_0_5_to_0_9": 402,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 406,
+    "band_r": 0,
+    "band_i": 57,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 168
+   },
+   {
+    "hour_utc": "2026-11-07T06:00:00Z",
+    "alerts": 152,
+    "visits": 1,
+    "asteroid": 0,
+    "fainter_than_reference": 76,
+    "dipole": 0,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 11,
+    "reliability_0_5_to_0_9": 141,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 152,
+    "band_r": 0,
+    "band_i": 0,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 167
+   },
+   {
+    "hour_utc": "2026-11-07T07:00:00Z",
+    "alerts": 262,
+    "visits": 1,
+    "asteroid": 1,
+    "fainter_than_reference": 104,
+    "dipole": 4,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 54,
+    "reliability_0_5_to_0_9": 208,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 262,
+    "band_i": 0,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 171
+   },
+   {
+    "hour_utc": "2026-11-08T00:00:00Z",
+    "alerts": 21859,
+    "visits": 17,
+    "asteroid": 8768,
+    "fainter_than_reference": 4192,
+    "dipole": 1636,
+    "satellite_glint": 2,
+    "reliability_ge_0_9": 10321,
+    "reliability_0_5_to_0_9": 11538,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 7126,
+    "band_i": 14733,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 173
+   },
+   {
+    "hour_utc": "2026-11-08T02:00:00Z",
+    "alerts": 3627,
+    "visits": 7,
+    "asteroid": 23,
+    "fainter_than_reference": 1143,
+    "dipole": 455,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 852,
+    "reliability_0_5_to_0_9": 2775,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 506,
+    "band_r": 1379,
+    "band_i": 0,
+    "band_z": 1742,
+    "band_y": 0,
+    "delay_median_s": 163
+   },
+   {
+    "hour_utc": "2026-11-08T03:00:00Z",
+    "alerts": 880,
+    "visits": 5,
+    "asteroid": 2,
+    "fainter_than_reference": 257,
+    "dipole": 93,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 192,
+    "reliability_0_5_to_0_9": 688,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 201,
+    "band_r": 679,
+    "band_i": 0,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 154
+   },
+   {
+    "hour_utc": "2026-11-08T04:00:00Z",
+    "alerts": 721,
+    "visits": 2,
+    "asteroid": 256,
+    "fainter_than_reference": 174,
+    "dipole": 25,
+    "satellite_glint": 1,
+    "reliability_ge_0_9": 459,
+    "reliability_0_5_to_0_9": 262,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 0,
+    "band_i": 0,
+    "band_z": 721,
+    "band_y": 0,
+    "delay_median_s": 154
+   },
+   {
+    "hour_utc": "2026-11-08T07:00:00Z",
+    "alerts": 5380,
+    "visits": 4,
+    "asteroid": 1,
+    "fainter_than_reference": 1490,
+    "dipole": 1404,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 1072,
+    "reliability_0_5_to_0_9": 4308,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 3742,
+    "band_i": 0,
+    "band_z": 1638,
+    "band_y": 0,
+    "delay_median_s": 155
+   },
+   {
+    "hour_utc": "2026-11-08T08:00:00Z",
+    "alerts": 1652,
+    "visits": 4,
+    "asteroid": 0,
+    "fainter_than_reference": 533,
+    "dipole": 407,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 291,
+    "reliability_0_5_to_0_9": 1361,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 1652,
+    "band_i": 0,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 150
+   },
+   {
+    "hour_utc": "2026-11-09T01:00:00Z",
+    "alerts": 48,
+    "visits": 1,
+    "asteroid": 0,
+    "fainter_than_reference": 10,
+    "dipole": 11,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 12,
+    "reliability_0_5_to_0_9": 36,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 48,
+    "band_r": 0,
+    "band_i": 0,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 142
+   },
+   {
+    "hour_utc": "2026-11-09T02:00:00Z",
+    "alerts": 2992,
+    "visits": 5,
+    "asteroid": 11,
+    "fainter_than_reference": 1109,
+    "dipole": 195,
+    "satellite_glint": 1,
+    "reliability_ge_0_9": 739,
+    "reliability_0_5_to_0_9": 2253,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 1387,
+    "band_r": 24,
+    "band_i": 1581,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 168
+   },
+   {
+    "hour_utc": "2026-11-09T03:00:00Z",
+    "alerts": 446,
+    "visits": 2,
+    "asteroid": 0,
+    "fainter_than_reference": 78,
+    "dipole": 119,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 72,
+    "reliability_0_5_to_0_9": 374,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 0,
+    "band_i": 93,
+    "band_z": 353,
+    "band_y": 0,
+    "delay_median_s": 151
+   },
+   {
+    "hour_utc": "2026-11-09T04:00:00Z",
+    "alerts": 2846,
+    "visits": 4,
+    "asteroid": 396,
+    "fainter_than_reference": 763,
+    "dipole": 126,
+    "satellite_glint": 1,
+    "reliability_ge_0_9": 1283,
+    "reliability_0_5_to_0_9": 1563,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 74,
+    "band_i": 2772,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 154
+   },
+   {
+    "hour_utc": "2026-11-09T05:00:00Z",
+    "alerts": 9643,
+    "visits": 6,
+    "asteroid": 19,
+    "fainter_than_reference": 2902,
+    "dipole": 1701,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 1814,
+    "reliability_0_5_to_0_9": 7829,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 3512,
+    "band_r": 0,
+    "band_i": 6131,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 156
+   },
+   {
+    "hour_utc": "2026-11-09T06:00:00Z",
+    "alerts": 824,
+    "visits": 1,
+    "asteroid": 0,
+    "fainter_than_reference": 247,
+    "dipole": 228,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 100,
+    "reliability_0_5_to_0_9": 724,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 824,
+    "band_i": 0,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 153
+   },
+   {
+    "hour_utc": "2026-11-09T07:00:00Z",
+    "alerts": 1206,
+    "visits": 2,
+    "asteroid": 9,
+    "fainter_than_reference": 361,
+    "dipole": 277,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 240,
+    "reliability_0_5_to_0_9": 966,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 1206,
+    "band_i": 0,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 155
+   },
+   {
+    "hour_utc": "2026-11-10T00:00:00Z",
+    "alerts": 39735,
+    "visits": 41,
+    "asteroid": 16778,
+    "fainter_than_reference": 7554,
+    "dipole": 2228,
+    "satellite_glint": 2,
+    "reliability_ge_0_9": 20179,
+    "reliability_0_5_to_0_9": 19556,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 18656,
+    "band_i": 21079,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 162
+   },
+   {
+    "hour_utc": "2026-11-11T01:00:00Z",
+    "alerts": 7221,
+    "visits": 13,
+    "asteroid": 2353,
+    "fainter_than_reference": 1482,
+    "dipole": 559,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 3128,
+    "reliability_0_5_to_0_9": 4093,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 3518,
+    "band_i": 3703,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 153
+   },
+   {
+    "hour_utc": "2026-11-11T02:00:00Z",
+    "alerts": 30099,
+    "visits": 24,
+    "asteroid": 7720,
+    "fainter_than_reference": 6692,
+    "dipole": 2755,
+    "satellite_glint": 2,
+    "reliability_ge_0_9": 12452,
+    "reliability_0_5_to_0_9": 17647,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 2622,
+    "band_r": 14636,
+    "band_i": 12841,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 156
+   },
+   {
+    "hour_utc": "2026-11-11T03:00:00Z",
+    "alerts": 14954,
+    "visits": 16,
+    "asteroid": 3846,
+    "fainter_than_reference": 2709,
+    "dipole": 1509,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 6156,
+    "reliability_0_5_to_0_9": 8798,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 4425,
+    "band_i": 10529,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 148
+   },
+   {
+    "hour_utc": "2026-11-11T04:00:00Z",
+    "alerts": 3591,
+    "visits": 2,
+    "asteroid": 391,
+    "fainter_than_reference": 1005,
+    "dipole": 209,
+    "satellite_glint": 1,
+    "reliability_ge_0_9": 1507,
+    "reliability_0_5_to_0_9": 2084,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 0,
+    "band_i": 3591,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 152
+   },
+   {
+    "hour_utc": "2026-11-11T05:00:00Z",
+    "alerts": 11087,
+    "visits": 6,
+    "asteroid": 16,
+    "fainter_than_reference": 3501,
+    "dipole": 1993,
+    "satellite_glint": 1,
+    "reliability_ge_0_9": 1864,
+    "reliability_0_5_to_0_9": 9223,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 4075,
+    "band_r": 0,
+    "band_i": 7012,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 158
+   },
+   {
+    "hour_utc": "2026-11-11T07:00:00Z",
+    "alerts": 1574,
+    "visits": 8,
+    "asteroid": 167,
+    "fainter_than_reference": 641,
+    "dipole": 9,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 666,
+    "reliability_0_5_to_0_9": 908,
+    "reliability_lt_0_5": 0,
+    "band_u": 1574,
+    "band_g": 0,
+    "band_r": 0,
+    "band_i": 0,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 178
+   },
+   {
+    "hour_utc": "2026-11-11T08:00:00Z",
+    "alerts": 932,
+    "visits": 1,
+    "asteroid": 280,
+    "fainter_than_reference": 294,
+    "dipole": 17,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 316,
+    "reliability_0_5_to_0_9": 616,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 932,
+    "band_r": 0,
+    "band_i": 0,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 172
+   },
+   {
+    "hour_utc": "2026-11-12T00:00:00Z",
+    "alerts": 87946,
+    "visits": 55,
+    "asteroid": 37045,
+    "fainter_than_reference": 14750,
+    "dipole": 4684,
+    "satellite_glint": 1,
+    "reliability_ge_0_9": 46916,
+    "reliability_0_5_to_0_9": 41030,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 0,
+    "band_i": 87946,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 167
+   },
+   {
+    "hour_utc": "2026-11-12T01:00:00Z",
+    "alerts": 115821,
+    "visits": 68,
+    "asteroid": 30438,
+    "fainter_than_reference": 20612,
+    "dipole": 18865,
+    "satellite_glint": 26,
+    "reliability_ge_0_9": 46653,
+    "reliability_0_5_to_0_9": 69168,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 0,
+    "band_i": 67919,
+    "band_z": 47902,
+    "band_y": 0,
+    "delay_median_s": 158
+   },
+   {
+    "hour_utc": "2026-11-12T02:00:00Z",
+    "alerts": 10075,
+    "visits": 7,
+    "asteroid": 860,
+    "fainter_than_reference": 2365,
+    "dipole": 1999,
+    "satellite_glint": 1,
+    "reliability_ge_0_9": 2799,
+    "reliability_0_5_to_0_9": 7276,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 2998,
+    "band_i": 0,
+    "band_z": 7077,
+    "band_y": 0,
+    "delay_median_s": 157
+   },
+   {
+    "hour_utc": "2026-11-12T03:00:00Z",
+    "alerts": 2628,
+    "visits": 5,
+    "asteroid": 248,
+    "fainter_than_reference": 716,
+    "dipole": 312,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 910,
+    "reliability_0_5_to_0_9": 1718,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 0,
+    "band_i": 1735,
+    "band_z": 893,
+    "band_y": 0,
+    "delay_median_s": 149
+   },
+   {
+    "hour_utc": "2026-11-12T04:00:00Z",
+    "alerts": 2345,
+    "visits": 2,
+    "asteroid": 306,
+    "fainter_than_reference": 634,
+    "dipole": 338,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 963,
+    "reliability_0_5_to_0_9": 1382,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 0,
+    "band_i": 0,
+    "band_z": 2345,
+    "band_y": 0,
+    "delay_median_s": 146
+   },
+   {
+    "hour_utc": "2026-11-12T05:00:00Z",
+    "alerts": 6054,
+    "visits": 4,
+    "asteroid": 1,
+    "fainter_than_reference": 1898,
+    "dipole": 1000,
+    "satellite_glint": 2,
+    "reliability_ge_0_9": 847,
+    "reliability_0_5_to_0_9": 5207,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 4749,
+    "band_i": 0,
+    "band_z": 1305,
+    "band_y": 0,
+    "delay_median_s": 156
+   },
+   {
+    "hour_utc": "2026-11-12T06:00:00Z",
+    "alerts": 10170,
+    "visits": 4,
+    "asteroid": 21,
+    "fainter_than_reference": 3836,
+    "dipole": 2886,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 1380,
+    "reliability_0_5_to_0_9": 8790,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 7859,
+    "band_i": 0,
+    "band_z": 2311,
+    "band_y": 0,
+    "delay_median_s": 155
+   },
+   {
+    "hour_utc": "2026-11-13T00:00:00Z",
+    "alerts": 60657,
+    "visits": 40,
+    "asteroid": 16384,
+    "fainter_than_reference": 10273,
+    "dipole": 5976,
+    "satellite_glint": 7,
+    "reliability_ge_0_9": 26011,
+    "reliability_0_5_to_0_9": 34646,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 0,
+    "band_i": 60657,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 153
+   },
+   {
+    "hour_utc": "2026-11-13T01:00:00Z",
+    "alerts": 1420,
+    "visits": 3,
+    "asteroid": 6,
+    "fainter_than_reference": 492,
+    "dipole": 483,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 229,
+    "reliability_0_5_to_0_9": 1191,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 1420,
+    "band_i": 0,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 150
+   },
+   {
+    "hour_utc": "2026-11-13T02:00:00Z",
+    "alerts": 3132,
+    "visits": 3,
+    "asteroid": 16,
+    "fainter_than_reference": 1052,
+    "dipole": 428,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 664,
+    "reliability_0_5_to_0_9": 2468,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 1224,
+    "band_r": 0,
+    "band_i": 1908,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 175
+   },
+   {
+    "hour_utc": "2026-11-13T03:00:00Z",
+    "alerts": 1234,
+    "visits": 1,
+    "asteroid": 138,
+    "fainter_than_reference": 351,
+    "dipole": 66,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 513,
+    "reliability_0_5_to_0_9": 721,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 0,
+    "band_i": 1234,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 148
+   },
+   {
+    "hour_utc": "2026-11-13T05:00:00Z",
+    "alerts": 3581,
+    "visits": 7,
+    "asteroid": 6,
+    "fainter_than_reference": 1180,
+    "dipole": 382,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 868,
+    "reliability_0_5_to_0_9": 2713,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 1673,
+    "band_r": 0,
+    "band_i": 1908,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 156
+   },
+   {
+    "hour_utc": "2026-11-13T06:00:00Z",
+    "alerts": 1773,
+    "visits": 3,
+    "asteroid": 5,
+    "fainter_than_reference": 584,
+    "dipole": 604,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 219,
+    "reliability_0_5_to_0_9": 1554,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 1773,
+    "band_i": 0,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 149
+   },
+   {
+    "hour_utc": "2026-11-13T07:00:00Z",
+    "alerts": 3724,
+    "visits": 9,
+    "asteroid": 511,
+    "fainter_than_reference": 1346,
+    "dipole": 186,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 1574,
+    "reliability_0_5_to_0_9": 2150,
+    "reliability_lt_0_5": 0,
+    "band_u": 2655,
+    "band_g": 1069,
+    "band_r": 0,
+    "band_i": 0,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 159
+   },
+   {
+    "hour_utc": "2026-11-13T08:00:00Z",
+    "alerts": 829,
+    "visits": 1,
+    "asteroid": 248,
+    "fainter_than_reference": 241,
+    "dipole": 31,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 436,
+    "reliability_0_5_to_0_9": 393,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 0,
+    "band_i": 829,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 158
+   },
+   {
+    "hour_utc": "2026-11-14T00:00:00Z",
+    "alerts": 40567,
+    "visits": 31,
+    "asteroid": 12909,
+    "fainter_than_reference": 6604,
+    "dipole": 5704,
+    "satellite_glint": 6,
+    "reliability_ge_0_9": 17739,
+    "reliability_0_5_to_0_9": 22828,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 12879,
+    "band_i": 27688,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 170
+   },
+   {
+    "hour_utc": "2026-11-14T01:00:00Z",
+    "alerts": 21,
+    "visits": 2,
+    "asteroid": 0,
+    "fainter_than_reference": 4,
+    "dipole": 6,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 6,
+    "reliability_0_5_to_0_9": 15,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 0,
+    "band_i": 19,
+    "band_z": 2,
+    "band_y": 0,
+    "delay_median_s": 142
+   },
+   {
+    "hour_utc": "2026-11-14T03:00:00Z",
+    "alerts": 2614,
+    "visits": 2,
+    "asteroid": 284,
+    "fainter_than_reference": 735,
+    "dipole": 537,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 1007,
+    "reliability_0_5_to_0_9": 1607,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 0,
+    "band_i": 0,
+    "band_z": 2614,
+    "band_y": 0,
+    "delay_median_s": 148
+   },
+   {
+    "hour_utc": "2026-11-14T04:00:00Z",
+    "alerts": 5424,
+    "visits": 4,
+    "asteroid": 1,
+    "fainter_than_reference": 1528,
+    "dipole": 1614,
+    "satellite_glint": 2,
+    "reliability_ge_0_9": 700,
+    "reliability_0_5_to_0_9": 4724,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 5424,
+    "band_i": 0,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 156
+   },
+   {
+    "hour_utc": "2026-11-14T05:00:00Z",
+    "alerts": 2450,
+    "visits": 3,
+    "asteroid": 28,
+    "fainter_than_reference": 586,
+    "dipole": 743,
+    "satellite_glint": 1,
+    "reliability_ge_0_9": 742,
+    "reliability_0_5_to_0_9": 1708,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 0,
+    "band_i": 0,
+    "band_z": 2450,
+    "band_y": 0,
+    "delay_median_s": 154
+   },
+   {
+    "hour_utc": "2026-11-14T06:00:00Z",
+    "alerts": 8649,
+    "visits": 4,
+    "asteroid": 72,
+    "fainter_than_reference": 2794,
+    "dipole": 2840,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 1303,
+    "reliability_0_5_to_0_9": 7346,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 4649,
+    "band_i": 171,
+    "band_z": 3829,
+    "band_y": 0,
+    "delay_median_s": 152
+   },
+   {
+    "hour_utc": "2026-11-15T00:00:00Z",
+    "alerts": 135569,
+    "visits": 45,
+    "asteroid": 30427,
+    "fainter_than_reference": 26124,
+    "dipole": 26216,
+    "satellite_glint": 21,
+    "reliability_ge_0_9": 44714,
+    "reliability_0_5_to_0_9": 90855,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 53894,
+    "band_i": 81675,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 161
+   },
+   {
+    "hour_utc": "2026-11-15T02:00:00Z",
+    "alerts": 416,
+    "visits": 2,
+    "asteroid": 78,
+    "fainter_than_reference": 93,
+    "dipole": 75,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 160,
+    "reliability_0_5_to_0_9": 256,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 0,
+    "band_i": 0,
+    "band_z": 416,
+    "band_y": 0,
+    "delay_median_s": 138
+   },
+   {
+    "hour_utc": "2026-11-15T03:00:00Z",
+    "alerts": 263,
+    "visits": 4,
+    "asteroid": 2,
+    "fainter_than_reference": 69,
+    "dipole": 38,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 76,
+    "reliability_0_5_to_0_9": 187,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 85,
+    "band_i": 62,
+    "band_z": 116,
+    "band_y": 0,
+    "delay_median_s": 169
+   },
+   {
+    "hour_utc": "2026-11-15T04:00:00Z",
+    "alerts": 2370,
+    "visits": 5,
+    "asteroid": 385,
+    "fainter_than_reference": 825,
+    "dipole": 2,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 819,
+    "reliability_0_5_to_0_9": 1551,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 1156,
+    "band_r": 0,
+    "band_i": 1214,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 181
+   },
+   {
+    "hour_utc": "2026-11-15T05:00:00Z",
+    "alerts": 249,
+    "visits": 4,
+    "asteroid": 8,
+    "fainter_than_reference": 114,
+    "dipole": 0,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 92,
+    "reliability_0_5_to_0_9": 157,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 0,
+    "band_i": 249,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 181
+   },
+   {
+    "hour_utc": "2026-11-27T05:00:00Z",
+    "alerts": 4821,
+    "visits": 4,
+    "asteroid": 0,
+    "fainter_than_reference": 759,
+    "dipole": 2414,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 1274,
+    "reliability_0_5_to_0_9": 3547,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 0,
+    "band_i": 4821,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 330
+   },
+   {
+    "hour_utc": "2026-11-27T06:00:00Z",
+    "alerts": 18583,
+    "visits": 13,
+    "asteroid": 32,
+    "fainter_than_reference": 4855,
+    "dipole": 5687,
+    "satellite_glint": 1,
+    "reliability_ge_0_9": 4470,
+    "reliability_0_5_to_0_9": 14113,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 7536,
+    "band_r": 0,
+    "band_i": 11047,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 299
+   },
+   {
+    "hour_utc": "2026-11-28T01:00:00Z",
+    "alerts": 3037,
+    "visits": 3,
+    "asteroid": 0,
+    "fainter_than_reference": 856,
+    "dipole": 542,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 640,
+    "reliability_0_5_to_0_9": 2397,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 1535,
+    "band_i": 0,
+    "band_z": 1502,
+    "band_y": 0,
+    "delay_median_s": 160
+   },
+   {
+    "hour_utc": "2026-11-28T02:00:00Z",
+    "alerts": 824,
+    "visits": 1,
+    "asteroid": 135,
+    "fainter_than_reference": 228,
+    "dipole": 88,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 385,
+    "reliability_0_5_to_0_9": 439,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 0,
+    "band_i": 0,
+    "band_z": 824,
+    "band_y": 0,
+    "delay_median_s": 145
+   },
+   {
+    "hour_utc": "2026-11-30T01:00:00Z",
+    "alerts": 2726,
+    "visits": 4,
+    "asteroid": 0,
+    "fainter_than_reference": 491,
+    "dipole": 844,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 794,
+    "reliability_0_5_to_0_9": 1932,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 1163,
+    "band_i": 0,
+    "band_z": 1563,
+    "band_y": 0,
+    "delay_median_s": 157
+   },
+   {
+    "hour_utc": "2026-11-30T02:00:00Z",
+    "alerts": 1476,
+    "visits": 3,
+    "asteroid": 179,
+    "fainter_than_reference": 302,
+    "dipole": 424,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 844,
+    "reliability_0_5_to_0_9": 632,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 0,
+    "band_i": 0,
+    "band_z": 1476,
+    "band_y": 0,
+    "delay_median_s": 143
+   },
+   {
+    "hour_utc": "2026-11-30T03:00:00Z",
+    "alerts": 1490,
+    "visits": 3,
+    "asteroid": 1,
+    "fainter_than_reference": 360,
+    "dipole": 522,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 351,
+    "reliability_0_5_to_0_9": 1139,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 610,
+    "band_i": 0,
+    "band_z": 880,
+    "band_y": 0,
+    "delay_median_s": 152
+   },
+   {
+    "hour_utc": "2026-11-30T05:00:00Z",
+    "alerts": 35,
+    "visits": 2,
+    "asteroid": 1,
+    "fainter_than_reference": 3,
+    "dipole": 14,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 14,
+    "reliability_0_5_to_0_9": 21,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 20,
+    "band_i": 0,
+    "band_z": 15,
+    "band_y": 0,
+    "delay_median_s": 147
+   },
+   {
+    "hour_utc": "2026-12-01T01:00:00Z",
+    "alerts": 5167,
+    "visits": 3,
+    "asteroid": 2,
+    "fainter_than_reference": 1733,
+    "dipole": 859,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 831,
+    "reliability_0_5_to_0_9": 4336,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 2085,
+    "band_r": 0,
+    "band_i": 3082,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 177
+   },
+   {
+    "hour_utc": "2026-12-01T02:00:00Z",
+    "alerts": 2315,
+    "visits": 1,
+    "asteroid": 195,
+    "fainter_than_reference": 661,
+    "dipole": 316,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 752,
+    "reliability_0_5_to_0_9": 1563,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 0,
+    "band_i": 2315,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 150
+   },
+   {
+    "hour_utc": "2026-12-01T03:00:00Z",
+    "alerts": 5918,
+    "visits": 3,
+    "asteroid": 2,
+    "fainter_than_reference": 1701,
+    "dipole": 1048,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 947,
+    "reliability_0_5_to_0_9": 4971,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 1918,
+    "band_r": 0,
+    "band_i": 4000,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 161
+   },
+   {
+    "hour_utc": "2026-12-01T06:00:00Z",
+    "alerts": 962,
+    "visits": 3,
+    "asteroid": 8,
+    "fainter_than_reference": 263,
+    "dipole": 223,
+    "satellite_glint": 1,
+    "reliability_ge_0_9": 272,
+    "reliability_0_5_to_0_9": 690,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 0,
+    "band_i": 0,
+    "band_z": 962,
+    "band_y": 0,
+    "delay_median_s": 151
+   },
+   {
+    "hour_utc": "2026-12-02T02:00:00Z",
+    "alerts": 2868,
+    "visits": 2,
+    "asteroid": 289,
+    "fainter_than_reference": 868,
+    "dipole": 512,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 959,
+    "reliability_0_5_to_0_9": 1909,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 0,
+    "band_i": 0,
+    "band_z": 2868,
+    "band_y": 0,
+    "delay_median_s": 146
+   },
+   {
+    "hour_utc": "2026-12-06T03:00:00Z",
+    "alerts": 6545,
+    "visits": 7,
+    "asteroid": 107,
+    "fainter_than_reference": 1926,
+    "dipole": 1414,
+    "satellite_glint": 0,
+    "reliability_ge_0_9": 1559,
+    "reliability_0_5_to_0_9": 4986,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 2783,
+    "band_i": 0,
+    "band_z": 3762,
+    "band_y": 0,
+    "delay_median_s": 151
+   },
+   {
+    "hour_utc": "2026-12-06T05:00:00Z",
+    "alerts": 6166,
+    "visits": 4,
+    "asteroid": 12,
+    "fainter_than_reference": 2101,
+    "dipole": 1028,
+    "satellite_glint": 2,
+    "reliability_ge_0_9": 943,
+    "reliability_0_5_to_0_9": 5223,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 4192,
+    "band_i": 0,
+    "band_z": 1974,
+    "band_y": 0,
+    "delay_median_s": 151
+   },
+   {
+    "hour_utc": "2026-12-06T06:00:00Z",
+    "alerts": 48536,
+    "visits": 40,
+    "asteroid": 11889,
+    "fainter_than_reference": 14476,
+    "dipole": 1378,
+    "satellite_glint": 2,
+    "reliability_ge_0_9": 20176,
+    "reliability_0_5_to_0_9": 28360,
+    "reliability_lt_0_5": 0,
+    "band_u": 7088,
+    "band_g": 7743,
+    "band_r": 33705,
+    "band_i": 0,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 168
+   },
+   {
+    "hour_utc": "2026-12-06T07:00:00Z",
+    "alerts": 6692,
+    "visits": 10,
+    "asteroid": 2615,
+    "fainter_than_reference": 1697,
+    "dipole": 44,
+    "satellite_glint": 1,
+    "reliability_ge_0_9": 3419,
+    "reliability_0_5_to_0_9": 3273,
+    "reliability_lt_0_5": 0,
+    "band_u": 0,
+    "band_g": 0,
+    "band_r": 1202,
+    "band_i": 5490,
+    "band_z": 0,
+    "band_y": 0,
+    "delay_median_s": 185
+   }
+  ],
+  "alerce": {
+   "classes": [
+    "AGN",
+    "SN",
+    "VS",
+    "asteroid",
+    "bogus"
+   ],
+   "unit": "objects",
+   "counted_by": "hour of the object's latest detection",
+   "classifier": "ALeRCE stamp classifier (beta)",
+   "hours": [
+    {
+     "hour_utc": "2026-10-30T00:00:00Z",
+     "asteroid": 10661,
+     "bogus": 15388,
+     "AGN": 9372,
+     "SN": 734,
+     "VS": 2639
+    },
+    {
+     "hour_utc": "2026-10-30T01:00:00Z",
+     "AGN": 15408,
+     "SN": 1702,
+     "bogus": 29123,
+     "asteroid": 23736,
+     "VS": 2097
+    },
+    {
+     "hour_utc": "2026-10-30T02:00:00Z",
+     "AGN": 690,
+     "VS": 113,
+     "asteroid": 579,
+     "bogus": 2137,
+     "SN": 59
+    },
+    {
+     "hour_utc": "2026-10-30T03:00:00Z",
+     "SN": 70,
+     "asteroid": 714,
+     "VS": 110,
+     "bogus": 3961,
+     "AGN": 2445
+    },
+    {
+     "hour_utc": "2026-10-30T04:00:00Z",
+     "bogus": 35,
+     "AGN": 14,
+     "SN": 1,
+     "asteroid": 3,
+     "VS": 7
+    },
+    {
+     "hour_utc": "2026-10-30T05:00:00Z",
+     "AGN": 327,
+     "bogus": 222,
+     "asteroid": 203,
+     "VS": 23,
+     "SN": 8
+    },
+    {
+     "hour_utc": "2026-10-30T06:00:00Z",
+     "VS": 1,
+     "bogus": 15,
+     "AGN": 11,
+     "asteroid": 1
+    },
+    {
+     "hour_utc": "2026-10-30T07:00:00Z",
+     "bogus": 184,
+     "asteroid": 25,
+     "AGN": 145,
+     "VS": 15,
+     "SN": 18
+    },
+    {
+     "hour_utc": "2026-10-31T01:00:00Z",
+     "VS": 8,
+     "asteroid": 2,
+     "SN": 3,
+     "bogus": 54,
+     "AGN": 7
+    },
+    {
+     "hour_utc": "2026-10-31T02:00:00Z",
+     "bogus": 543,
+     "VS": 50,
+     "AGN": 220,
+     "asteroid": 32,
+     "SN": 7
+    },
+    {
+     "hour_utc": "2026-10-31T03:00:00Z",
+     "SN": 83,
+     "AGN": 523,
+     "asteroid": 1428,
+     "bogus": 2507,
+     "VS": 88
+    },
+    {
+     "hour_utc": "2026-10-31T04:00:00Z",
+     "asteroid": 215,
+     "bogus": 973,
+     "SN": 25,
+     "VS": 20,
+     "AGN": 268
+    },
+    {
+     "hour_utc": "2026-10-31T05:00:00Z",
+     "asteroid": 449,
+     "AGN": 443,
+     "SN": 26,
+     "bogus": 587,
+     "VS": 20
+    },
+    {
+     "hour_utc": "2026-10-31T06:00:00Z",
+     "SN": 1,
+     "asteroid": 9,
+     "AGN": 12,
+     "VS": 1,
+     "bogus": 22
+    },
+    {
+     "hour_utc": "2026-10-31T07:00:00Z",
+     "bogus": 77,
+     "asteroid": 18,
+     "AGN": 4,
+     "VS": 7
+    },
+    {
+     "hour_utc": "2026-11-05T01:00:00Z",
+     "VS": 1,
+     "SN": 1,
+     "asteroid": 9,
+     "bogus": 5
+    },
+    {
+     "hour_utc": "2026-11-05T02:00:00Z",
+     "SN": 1,
+     "bogus": 35,
+     "AGN": 46,
+     "asteroid": 68,
+     "VS": 11
+    },
+    {
+     "hour_utc": "2026-11-05T04:00:00Z",
+     "AGN": 15,
+     "asteroid": 563,
+     "SN": 3,
+     "VS": 4,
+     "bogus": 250
+    },
+    {
+     "hour_utc": "2026-11-05T05:00:00Z",
+     "asteroid": 27,
+     "SN": 3,
+     "VS": 2,
+     "bogus": 95,
+     "AGN": 47
+    },
+    {
+     "hour_utc": "2026-11-05T06:00:00Z",
+     "bogus": 38,
+     "asteroid": 16,
+     "SN": 2,
+     "VS": 5,
+     "AGN": 34
+    },
+    {
+     "hour_utc": "2026-11-06T01:00:00Z",
+     "SN": 145,
+     "VS": 27,
+     "AGN": 432,
+     "asteroid": 676,
+     "bogus": 4600
+    },
+    {
+     "hour_utc": "2026-11-06T02:00:00Z",
+     "asteroid": 514,
+     "SN": 100,
+     "VS": 8,
+     "AGN": 437,
+     "bogus": 2569
+    },
+    {
+     "hour_utc": "2026-11-06T04:00:00Z",
+     "SN": 7,
+     "bogus": 303,
+     "asteroid": 177,
+     "VS": 22,
+     "AGN": 114
+    },
+    {
+     "hour_utc": "2026-11-06T05:00:00Z",
+     "asteroid": 29,
+     "VS": 8,
+     "bogus": 194,
+     "SN": 9,
+     "AGN": 99
+    },
+    {
+     "hour_utc": "2026-11-07T00:00:00Z",
+     "SN": 113,
+     "asteroid": 2356,
+     "bogus": 2127,
+     "VS": 1299,
+     "AGN": 2854
+    },
+    {
+     "hour_utc": "2026-11-07T01:00:00Z",
+     "AGN": 11,
+     "VS": 13,
+     "bogus": 10,
+     "asteroid": 47
+    },
+    {
+     "hour_utc": "2026-11-07T02:00:00Z",
+     "SN": 17,
+     "bogus": 123,
+     "asteroid": 1159,
+     "AGN": 164,
+     "VS": 199
+    },
+    {
+     "hour_utc": "2026-11-07T04:00:00Z",
+     "bogus": 53,
+     "asteroid": 198,
+     "SN": 3,
+     "AGN": 15,
+     "VS": 14
+    },
+    {
+     "hour_utc": "2026-11-07T05:00:00Z",
+     "VS": 1,
+     "bogus": 21,
+     "asteroid": 4
+    },
+    {
+     "hour_utc": "2026-11-07T06:00:00Z",
+     "asteroid": 2,
+     "bogus": 4,
+     "VS": 1
+    },
+    {
+     "hour_utc": "2026-11-07T07:00:00Z",
+     "bogus": 5,
+     "VS": 2,
+     "asteroid": 4
+    },
+    {
+     "hour_utc": "2026-11-08T00:00:00Z",
+     "SN": 88,
+     "AGN": 2235,
+     "VS": 762,
+     "bogus": 1469,
+     "asteroid": 2208
+    },
+    {
+     "hour_utc": "2026-11-08T02:00:00Z",
+     "VS": 33,
+     "asteroid": 26,
+     "AGN": 77,
+     "SN": 1,
+     "bogus": 183
+    },
+    {
+     "hour_utc": "2026-11-08T03:00:00Z",
+     "bogus": 39,
+     "SN": 6,
+     "AGN": 18,
+     "asteroid": 3,
+     "VS": 14
+    },
+    {
+     "hour_utc": "2026-11-08T04:00:00Z",
+     "bogus": 26,
+     "asteroid": 58,
+     "AGN": 2,
+     "VS": 14
+    },
+    {
+     "hour_utc": "2026-11-08T07:00:00Z",
+     "asteroid": 30,
+     "bogus": 212,
+     "VS": 9,
+     "SN": 6,
+     "AGN": 66
+    },
+    {
+     "hour_utc": "2026-11-08T08:00:00Z",
+     "asteroid": 10,
+     "SN": 2,
+     "bogus": 32,
+     "AGN": 19,
+     "VS": 1
+    },
+    {
+     "hour_utc": "2026-11-09T01:00:00Z",
+     "AGN": 1
+    },
+    {
+     "hour_utc": "2026-11-09T02:00:00Z",
+     "VS": 10,
+     "AGN": 47,
+     "asteroid": 19,
+     "bogus": 180,
+     "SN": 7
+    },
+    {
+     "hour_utc": "2026-11-09T03:00:00Z",
+     "asteroid": 1,
+     "SN": 3,
+     "AGN": 21,
+     "VS": 8,
+     "bogus": 53
+    },
+    {
+     "hour_utc": "2026-11-09T04:00:00Z",
+     "asteroid": 322,
+     "SN": 5,
+     "VS": 18,
+     "AGN": 105,
+     "bogus": 197
+    },
+    {
+     "hour_utc": "2026-11-09T05:00:00Z",
+     "AGN": 287,
+     "bogus": 581,
+     "asteroid": 60,
+     "VS": 44,
+     "SN": 14
+    },
+    {
+     "hour_utc": "2026-11-09T06:00:00Z",
+     "SN": 1,
+     "asteroid": 24,
+     "VS": 2,
+     "bogus": 24,
+     "AGN": 12
+    },
+    {
+     "hour_utc": "2026-11-09T07:00:00Z",
+     "AGN": 143,
+     "asteroid": 23,
+     "bogus": 66,
+     "SN": 2,
+     "VS": 106
+    },
+    {
+     "hour_utc": "2026-11-10T00:00:00Z",
+     "SN": 126,
+     "bogus": 1875,
+     "AGN": 2082,
+     "VS": 1012,
+     "asteroid": 4338
+    },
+    {
+     "hour_utc": "2026-11-11T01:00:00Z",
+     "AGN": 579,
+     "SN": 30,
+     "bogus": 432,
+     "VS": 197,
+     "asteroid": 991
+    },
+    {
+     "hour_utc": "2026-11-11T02:00:00Z",
+     "VS": 681,
+     "AGN": 1562,
+     "SN": 90,
+     "asteroid": 3223,
+     "bogus": 1850
+    },
+    {
+     "hour_utc": "2026-11-11T03:00:00Z",
+     "AGN": 747,
+     "VS": 298,
+     "asteroid": 1673,
+     "bogus": 1419,
+     "SN": 51
+    },
+    {
+     "hour_utc": "2026-11-11T04:00:00Z",
+     "AGN": 204,
+     "bogus": 301,
+     "VS": 11,
+     "asteroid": 378,
+     "SN": 9
+    },
+    {
+     "hour_utc": "2026-11-11T05:00:00Z",
+     "AGN": 212,
+     "SN": 18,
+     "VS": 26,
+     "asteroid": 53,
+     "bogus": 580
+    },
+    {
+     "hour_utc": "2026-11-11T06:00:00Z",
+     "bogus": 89,
+     "AGN": 30,
+     "asteroid": 4,
+     "SN": 3
+    },
+    {
+     "hour_utc": "2026-11-11T07:00:00Z",
+     "VS": 9,
+     "asteroid": 100,
+     "AGN": 1,
+     "bogus": 145
+    },
+    {
+     "hour_utc": "2026-11-11T08:00:00Z",
+     "AGN": 13,
+     "asteroid": 260,
+     "SN": 6,
+     "VS": 3,
+     "bogus": 18
+    },
+    {
+     "hour_utc": "2026-11-12T00:00:00Z",
+     "VS": 598,
+     "SN": 72,
+     "bogus": 2709,
+     "asteroid": 2855,
+     "AGN": 1352
+    },
+    {
+     "hour_utc": "2026-11-12T01:00:00Z",
+     "SN": 454,
+     "AGN": 5835,
+     "bogus": 16884,
+     "asteroid": 8414,
+     "VS": 1105
+    },
+    {
+     "hour_utc": "2026-11-12T02:00:00Z",
+     "SN": 8,
+     "VS": 44,
+     "asteroid": 185,
+     "bogus": 1120,
+     "AGN": 307
+    },
+    {
+     "hour_utc": "2026-11-12T03:00:00Z",
+     "VS": 4,
+     "SN": 11,
+     "bogus": 421,
+     "asteroid": 263,
+     "AGN": 134
+    },
+    {
+     "hour_utc": "2026-11-12T04:00:00Z",
+     "SN": 1,
+     "VS": 12,
+     "bogus": 253,
+     "AGN": 70,
+     "asteroid": 116
+    },
+    {
+     "hour_utc": "2026-11-12T05:00:00Z",
+     "asteroid": 26,
+     "SN": 16,
+     "bogus": 475,
+     "AGN": 50,
+     "VS": 2
+    },
+    {
+     "hour_utc": "2026-11-12T06:00:00Z",
+     "bogus": 2111,
+     "SN": 23,
+     "asteroid": 66,
+     "AGN": 546,
+     "VS": 65
+    },
+    {
+     "hour_utc": "2026-11-13T00:00:00Z",
+     "bogus": 3128,
+     "AGN": 659,
+     "SN": 58,
+     "asteroid": 1084,
+     "VS": 107
+    },
+    {
+     "hour_utc": "2026-11-13T01:00:00Z",
+     "AGN": 41,
+     "bogus": 88,
+     "asteroid": 10,
+     "SN": 4,
+     "VS": 51
+    },
+    {
+     "hour_utc": "2026-11-13T02:00:00Z",
+     "bogus": 229,
+     "asteroid": 25,
+     "AGN": 38,
+     "SN": 4,
+     "VS": 3
+    },
+    {
+     "hour_utc": "2026-11-13T03:00:00Z",
+     "AGN": 65,
+     "SN": 2,
+     "asteroid": 183,
+     "bogus": 118,
+     "VS": 3
+    },
+    {
+     "hour_utc": "2026-11-13T05:00:00Z",
+     "SN": 2,
+     "AGN": 33,
+     "asteroid": 27,
+     "VS": 13,
+     "bogus": 127
+    },
+    {
+     "hour_utc": "2026-11-13T06:00:00Z",
+     "VS": 38,
+     "asteroid": 17,
+     "AGN": 59,
+     "bogus": 106,
+     "SN": 5
+    },
+    {
+     "hour_utc": "2026-11-13T07:00:00Z",
+     "bogus": 218,
+     "asteroid": 167,
+     "VS": 16,
+     "AGN": 22
+    },
+    {
+     "hour_utc": "2026-11-13T08:00:00Z",
+     "asteroid": 72,
+     "AGN": 9,
+     "SN": 2,
+     "bogus": 38
+    },
+    {
+     "hour_utc": "2026-11-14T00:00:00Z",
+     "VS": 1869,
+     "SN": 177,
+     "asteroid": 2827,
+     "AGN": 4118,
+     "bogus": 5993
+    },
+    {
+     "hour_utc": "2026-11-14T01:00:00Z",
+     "AGN": 4,
+     "bogus": 6,
+     "VS": 1
+    },
+    {
+     "hour_utc": "2026-11-14T03:00:00Z",
+     "bogus": 509,
+     "AGN": 55,
+     "asteroid": 103,
+     "VS": 8,
+     "SN": 1
+    },
+    {
+     "hour_utc": "2026-11-14T04:00:00Z",
+     "AGN": 37,
+     "SN": 7,
+     "bogus": 187,
+     "VS": 8,
+     "asteroid": 42
+    },
+    {
+     "hour_utc": "2026-11-14T05:00:00Z",
+     "SN": 1,
+     "asteroid": 80,
+     "bogus": 180,
+     "VS": 2,
+     "AGN": 16
+    },
+    {
+     "hour_utc": "2026-11-14T06:00:00Z",
+     "bogus": 1328,
+     "VS": 176,
+     "AGN": 269,
+     "SN": 13,
+     "asteroid": 92
+    },
+    {
+     "hour_utc": "2026-11-15T00:00:00Z",
+     "bogus": 26720,
+     "AGN": 7085,
+     "SN": 528,
+     "asteroid": 6669,
+     "VS": 2167
+    },
+    {
+     "hour_utc": "2026-11-15T02:00:00Z",
+     "VS": 5,
+     "bogus": 115,
+     "AGN": 16,
+     "asteroid": 69,
+     "SN": 3
+    },
+    {
+     "hour_utc": "2026-11-15T03:00:00Z",
+     "bogus": 13,
+     "VS": 7,
+     "AGN": 9,
+     "asteroid": 6
+    },
+    {
+     "hour_utc": "2026-11-15T04:00:00Z",
+     "bogus": 90,
+     "AGN": 4,
+     "asteroid": 151,
+     "VS": 4,
+     "SN": 2
+    },
+    {
+     "hour_utc": "2026-11-15T05:00:00Z",
+     "VS": 4,
+     "SN": 2,
+     "asteroid": 9,
+     "AGN": 9,
+     "bogus": 24
+    },
+    {
+     "hour_utc": "2026-11-27T05:00:00Z",
+     "bogus": 750,
+     "SN": 8,
+     "asteroid": 18,
+     "AGN": 62,
+     "VS": 7
+    },
+    {
+     "hour_utc": "2026-11-27T06:00:00Z",
+     "bogus": 1685,
+     "SN": 17,
+     "AGN": 261,
+     "asteroid": 130,
+     "VS": 163
+    },
+    {
+     "hour_utc": "2026-11-28T01:00:00Z",
+     "SN": 7,
+     "asteroid": 10,
+     "VS": 24,
+     "AGN": 69,
+     "bogus": 163
+    },
+    {
+     "hour_utc": "2026-11-28T02:00:00Z",
+     "bogus": 54,
+     "VS": 5,
+     "asteroid": 153,
+     "AGN": 19
+    },
+    {
+     "hour_utc": "2026-11-30T01:00:00Z",
+     "asteroid": 23,
+     "bogus": 281,
+     "SN": 1,
+     "AGN": 28,
+     "VS": 22
+    },
+    {
+     "hour_utc": "2026-11-30T02:00:00Z",
+     "SN": 2,
+     "AGN": 50,
+     "asteroid": 50,
+     "bogus": 514,
+     "VS": 2
+    },
+    {
+     "hour_utc": "2026-11-30T03:00:00Z",
+     "SN": 2,
+     "asteroid": 9,
+     "bogus": 64,
+     "AGN": 3
+    },
+    {
+     "hour_utc": "2026-11-30T05:00:00Z",
+     "AGN": 1,
+     "bogus": 7
+    },
+    {
+     "hour_utc": "2026-12-01T01:00:00Z",
+     "SN": 26,
+     "VS": 4,
+     "AGN": 111,
+     "asteroid": 30,
+     "bogus": 719
+    },
+    {
+     "hour_utc": "2026-12-01T02:00:00Z",
+     "SN": 15,
+     "bogus": 305,
+     "AGN": 189,
+     "asteroid": 264,
+     "VS": 18
+    },
+    {
+     "hour_utc": "2026-12-01T03:00:00Z",
+     "AGN": 104,
+     "asteroid": 22,
+     "VS": 4,
+     "bogus": 209,
+     "SN": 15
+    },
+    {
+     "hour_utc": "2026-12-01T06:00:00Z",
+     "asteroid": 9,
+     "SN": 3,
+     "bogus": 110,
+     "VS": 10,
+     "AGN": 48
+    },
+    {
+     "hour_utc": "2026-12-02T02:00:00Z",
+     "SN": 1,
+     "VS": 1,
+     "asteroid": 89,
+     "bogus": 361,
+     "AGN": 85
+    },
+    {
+     "hour_utc": "2026-12-06T03:00:00Z",
+     "VS": 51,
+     "AGN": 62,
+     "asteroid": 77,
+     "SN": 16,
+     "bogus": 267
+    },
+    {
+     "hour_utc": "2026-12-06T05:00:00Z",
+     "asteroid": 93,
+     "AGN": 207,
+     "SN": 25,
+     "VS": 18,
+     "bogus": 808
+    },
+    {
+     "hour_utc": "2026-12-06T06:00:00Z",
+     "SN": 20,
+     "VS": 34,
+     "asteroid": 1986,
+     "bogus": 1856,
+     "AGN": 214
+    },
+    {
+     "hour_utc": "2026-12-06T07:00:00Z",
+     "AGN": 11,
+     "bogus": 186,
+     "asteroid": 289
+    }
+   ]
+  }
+ },
+ "tonight": {
+  "night_label": "2026-12-05",
+  "bin_minutes": 10,
+  "updated_utc": "2026-12-06T16:46:46Z",
+  "start_utc": "2026-12-05T15:00:00Z",
+  "end_utc": "2026-12-06T15:00:00Z",
+  "alerts_received": 67939,
+  "last_received_utc": "2026-12-06T07:57:00Z",
+  "bins": [
+   {
+    "start_utc": "2026-12-06T03:10:00Z",
+    "alerts": 452,
+    "delay_median_s": 0.73
+   },
+   {
+    "start_utc": "2026-12-06T03:20:00Z",
+    "alerts": 963,
+    "delay_median_s": 0.52
+   },
+   {
+    "start_utc": "2026-12-06T03:50:00Z",
+    "alerts": 5048,
+    "delay_median_s": 0.5
+   },
+   {
+    "start_utc": "2026-12-06T04:00:00Z",
+    "alerts": 82,
+    "delay_median_s": 0.55
+   },
+   {
+    "start_utc": "2026-12-06T05:20:00Z",
+    "alerts": 6166,
+    "delay_median_s": 0.35
+   },
+   {
+    "start_utc": "2026-12-06T06:10:00Z",
+    "alerts": 455,
+    "delay_median_s": 0.49
+   },
+   {
+    "start_utc": "2026-12-06T06:20:00Z",
+    "alerts": 6300,
+    "delay_median_s": 0.59
+   },
+   {
+    "start_utc": "2026-12-06T06:30:00Z",
+    "alerts": 7256,
+    "delay_median_s": 0.58
+   },
+   {
+    "start_utc": "2026-12-06T06:40:00Z",
+    "alerts": 22136,
+    "delay_median_s": 0.58
+   },
+   {
+    "start_utc": "2026-12-06T06:50:00Z",
+    "alerts": 10095,
+    "delay_median_s": 0.56
+   },
+   {
+    "start_utc": "2026-12-06T07:00:00Z",
+    "alerts": 2294,
+    "delay_median_s": 0.56
+   },
+   {
+    "start_utc": "2026-12-06T07:10:00Z",
+    "alerts": 1202,
+    "delay_median_s": 0.52
+   },
+   {
+    "start_utc": "2026-12-06T07:40:00Z",
+    "alerts": 765,
+    "delay_median_s": 0.43
+   },
+   {
+    "start_utc": "2026-12-06T07:50:00Z",
+    "alerts": 4725,
+    "delay_median_s": 0.62
+   }
+  ],
+  "note": "Babamul's live count; a night runs 15:00 to 15:00 UTC; delay = from Babamul receiving an alert to having processed it"
+ },
+ "nights_babamul": [
+  {
+   "night_label": "2026-11-29",
+   "start_utc": "2026-11-29T15:00:00Z",
+   "end_utc": "2026-11-30T15:00:00Z",
+   "alerts": 5727
+  },
+  {
+   "night_label": "2026-11-30",
+   "start_utc": "2026-11-30T15:00:00Z",
+   "end_utc": "2026-12-01T15:00:00Z",
+   "alerts": 14362
+  },
+  {
+   "night_label": "2026-12-01",
+   "start_utc": "2026-12-01T15:00:00Z",
+   "end_utc": "2026-12-02T15:00:00Z",
+   "alerts": 2868
+  },
+  {
+   "night_label": "2026-12-02",
+   "start_utc": "2026-12-02T15:00:00Z",
+   "end_utc": "2026-12-03T15:00:00Z",
+   "alerts": 0
+  },
+  {
+   "night_label": "2026-12-03",
+   "start_utc": "2026-12-03T15:00:00Z",
+   "end_utc": "2026-12-04T15:00:00Z",
+   "alerts": 0
+  },
+  {
+   "night_label": "2026-12-04",
+   "start_utc": "2026-12-04T15:00:00Z",
+   "end_utc": "2026-12-05T15:00:00Z",
+   "alerts": 0
+  },
+  {
+   "night_label": "2026-12-05",
+   "start_utc": "2026-12-05T15:00:00Z",
+   "end_utc": "2026-12-06T15:00:00Z",
+   "alerts": 67939
+  },
+  {
+   "night_label": "2026-12-06",
+   "start_utc": "2026-12-06T15:00:00Z",
+   "end_utc": "2026-12-07T15:00:00Z",
+   "alerts": 0
+  }
+ ],
+ "pairs": {
+  "set_a_objects": 156,
+  "object_in_set_a": [
+   false,
+   false,
+   true,
+   true,
+   true,
+   false,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   true,
+   true,
+   false,
+   false,
+   true,
+   false,
+   true,
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   true,
+   false,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   false,
+   true,
+   false,
+   true,
+   false,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false
+  ],
+  "pairs": [
+   [
+    0,
+    136,
+    1.163,
+    22.94
+   ],
+   [
+    1,
+    68,
+    2.005,
+    0.003
+   ],
+   [
+    2,
+    137,
+    4.847,
+    0.0
+   ],
+   [
+    3,
+    138,
+    6.563,
+    3.802
+   ],
+   [
+    4,
+    139,
+    8.454,
+    0.0
+   ],
+   [
+    5,
+    85,
+    3.555,
+    0.005
+   ],
+   [
+    5,
+    114,
+    5.814,
+    0.008
+   ],
+   [
+    6,
+    58,
+    3.018,
+    0.005
+   ],
+   [
+    7,
+    140,
+    1.1,
+    0.0
+   ],
+   [
+    8,
+    112,
+    1.296,
+    0.001
+   ],
+   [
+    9,
+    129,
+    5.437,
+    0.008
+   ],
+   [
+    10,
+    87,
+    2.999,
+    0.005
+   ],
+   [
+    11,
+    54,
+    3.266,
+    0.004
+   ],
+   [
+    12,
+    102,
+    2.428,
+    0.004
+   ],
+   [
+    13,
+    63,
+    1.822,
+    0.003
+   ],
+   [
+    14,
+    117,
+    4.27,
+    0.007
+   ],
+   [
+    15,
+    125,
+    7.231,
+    0.007
+   ],
+   [
+    16,
+    130,
+    4.007,
+    0.007
+   ],
+   [
+    17,
+    66,
+    3.254,
+    0.005
+   ],
+   [
+    17,
+    119,
+    5.371,
+    0.008
+   ],
+   [
+    18,
+    67,
+    2.454,
+    0.003
+   ],
+   [
+    19,
+    126,
+    5.579,
+    0.007
+   ],
+   [
+    20,
+    120,
+    7.057,
+    0.007
+   ],
+   [
+    21,
+    98,
+    4.176,
+    0.005
+   ],
+   [
+    21,
+    127,
+    7.5,
+    0.008
+   ],
+   [
+    22,
+    90,
+    2.704,
+    0.005
+   ],
+   [
+    23,
+    91,
+    2.817,
+    0.004
+   ],
+   [
+    24,
+    95,
+    1.838,
+    0.004
+   ],
+   [
+    25,
+    74,
+    2.558,
+    0.003
+   ],
+   [
+    26,
+    75,
+    2.576,
+    0.004
+   ],
+   [
+    26,
+    118,
+    4.942,
+    0.008
+   ],
+   [
+    27,
+    122,
+    4.153,
+    0.007
+   ],
+   [
+    28,
+    104,
+    2.567,
+    0.006
+   ],
+   [
+    29,
+    97,
+    3.306,
+    0.004
+   ],
+   [
+    30,
+    96,
+    3.822,
+    0.005
+   ],
+   [
+    31,
+    50,
+    2.821,
+    0.004
+   ],
+   [
+    31,
+    115,
+    5.831,
+    0.007
+   ],
+   [
+    32,
+    60,
+    2.335,
+    0.004
+   ],
+   [
+    33,
+    81,
+    2.718,
+    0.003
+   ],
+   [
+    34,
+    128,
+    5.447,
+    0.008
+   ],
+   [
+    35,
+    108,
+    4.407,
+    0.007
+   ],
+   [
+    36,
+    76,
+    3.497,
+    0.003
+   ],
+   [
+    37,
+    121,
+    7.302,
+    0.008
+   ],
+   [
+    38,
+    105,
+    6.875,
+    0.006
+   ],
+   [
+    39,
+    48,
+    2.334,
+    0.004
+   ],
+   [
+    40,
+    51,
+    1.779,
+    0.004
+   ],
+   [
+    41,
+    57,
+    2.069,
+    0.004
+   ],
+   [
+    41,
+    116,
+    4.257,
+    0.007
+   ],
+   [
+    42,
+    72,
+    2.003,
+    0.004
+   ],
+   [
+    43,
+    107,
+    3.319,
+    0.006
+   ],
+   [
+    44,
+    54,
+    2.215,
+    0.003
+   ],
+   [
+    45,
+    70,
+    3.185,
+    0.003
+   ],
+   [
+    46,
+    96,
+    2.834,
+    0.004
+   ],
+   [
+    47,
+    71,
+    1.612,
+    0.003
+   ],
+   [
+    48,
+    141,
+    1.62,
+    0.0
+   ],
+   [
+    48,
+    142,
+    4.495,
+    0.0
+   ],
+   [
+    49,
+    123,
+    1.797,
+    0.001
+   ],
+   [
+    50,
+    115,
+    3.012,
+    0.0
+   ],
+   [
+    50,
+    143,
+    7.246,
+    0.0
+   ],
+   [
+    50,
+    144,
+    9.14,
+    0.0
+   ],
+   [
+    51,
+    145,
+    2.089,
+    0.0
+   ],
+   [
+    51,
+    146,
+    4.011,
+    0.0
+   ],
+   [
+    51,
+    147,
+    5.406,
+    0.0
+   ],
+   [
+    52,
+    107,
+    1.813,
+    0.002
+   ],
+   [
+    53,
+    130,
+    2.072,
+    0.001
+   ],
+   [
+    54,
+    148,
+    1.532,
+    0.0
+   ],
+   [
+    54,
+    149,
+    3.642,
+    0.0
+   ],
+   [
+    54,
+    150,
+    6.113,
+    0.0
+   ],
+   [
+    55,
+    124,
+    2.069,
+    0.001
+   ],
+   [
+    56,
+    151,
+    2.516,
+    0.0
+   ],
+   [
+    56,
+    152,
+    3.548,
+    0.0
+   ],
+   [
+    56,
+    153,
+    6.244,
+    0.0
+   ],
+   [
+    57,
+    116,
+    1.972,
+    0.0
+   ],
+   [
+    57,
+    154,
+    5.635,
+    0.0
+   ],
+   [
+    57,
+    155,
+    6.957,
+    0.0
+   ],
+   [
+    58,
+    156,
+    2.771,
+    0.0
+   ],
+   [
+    58,
+    157,
+    6.044,
+    0.0
+   ],
+   [
+    59,
+    117,
+    1.688,
+    0.0
+   ],
+   [
+    60,
+    158,
+    2.686,
+    0.0
+   ],
+   [
+    60,
+    159,
+    5.728,
+    0.0
+   ],
+   [
+    60,
+    160,
+    7.57,
+    0.0
+   ],
+   [
+    61,
+    108,
+    2.182,
+    0.002
+   ],
+   [
+    62,
+    161,
+    2.844,
+    0.0
+   ],
+   [
+    62,
+    162,
+    7.493,
+    0.0
+   ],
+   [
+    63,
+    163,
+    1.825,
+    0.0
+   ],
+   [
+    63,
+    164,
+    4.844,
+    0.0
+   ],
+   [
+    64,
+    125,
+    4.652,
+    0.004
+   ],
+   [
+    65,
+    126,
+    2.574,
+    0.002
+   ],
+   [
+    66,
+    119,
+    2.118,
+    0.0
+   ],
+   [
+    66,
+    165,
+    3.155,
+    0.0
+   ],
+   [
+    66,
+    166,
+    5.99,
+    0.0
+   ],
+   [
+    67,
+    167,
+    2.261,
+    0.0
+   ],
+   [
+    67,
+    168,
+    6.562,
+    0.0
+   ],
+   [
+    67,
+    169,
+    8.485,
+    0.0
+   ],
+   [
+    68,
+    170,
+    1.961,
+    0.0
+   ],
+   [
+    68,
+    171,
+    3.633,
+    0.0
+   ],
+   [
+    68,
+    172,
+    4.92,
+    0.0
+   ],
+   [
+    68,
+    134,
+    6.633,
+    0.0
+   ],
+   [
+    69,
+    173,
+    1.465,
+    0.0
+   ],
+   [
+    69,
+    174,
+    3.338,
+    0.0
+   ],
+   [
+    70,
+    175,
+    3.267,
+    0.0
+   ],
+   [
+    70,
+    176,
+    6.867,
+    0.0
+   ],
+   [
+    71,
+    177,
+    2.137,
+    0.0
+   ],
+   [
+    71,
+    178,
+    4.55,
+    0.0
+   ],
+   [
+    71,
+    179,
+    8.834,
+    0.0
+   ],
+   [
+    72,
+    180,
+    1.384,
+    0.0
+   ],
+   [
+    72,
+    181,
+    3.272,
+    0.0
+   ],
+   [
+    73,
+    182,
+    2.164,
+    0.0
+   ],
+   [
+    73,
+    183,
+    4.671,
+    0.0
+   ],
+   [
+    74,
+    184,
+    2.942,
+    0.0
+   ],
+   [
+    74,
+    185,
+    4.115,
+    0.0
+   ],
+   [
+    74,
+    186,
+    7.43,
+    0.0
+   ],
+   [
+    74,
+    187,
+    9.266,
+    0.0
+   ],
+   [
+    75,
+    118,
+    2.37,
+    0.0
+   ],
+   [
+    75,
+    188,
+    5.974,
+    0.0
+   ],
+   [
+    75,
+    189,
+    7.642,
+    0.0
+   ],
+   [
+    76,
+    190,
+    3.468,
+    0.0
+   ],
+   [
+    76,
+    191,
+    7.847,
+    0.0
+   ],
+   [
+    77,
+    105,
+    2.673,
+    0.001
+   ],
+   [
+    78,
+    121,
+    3.079,
+    0.0
+   ],
+   [
+    79,
+    192,
+    2.715,
+    0.0
+   ],
+   [
+    79,
+    193,
+    5.141,
+    0.0
+   ],
+   [
+    80,
+    120,
+    3.21,
+    0.0
+   ],
+   [
+    81,
+    194,
+    2.304,
+    0.0
+   ],
+   [
+    81,
+    195,
+    6.494,
+    0.0
+   ],
+   [
+    81,
+    196,
+    8.534,
+    0.0
+   ],
+   [
+    82,
+    128,
+    2.321,
+    0.002
+   ],
+   [
+    83,
+    122,
+    2.147,
+    0.0
+   ],
+   [
+    84,
+    197,
+    3.026,
+    0.0
+   ],
+   [
+    84,
+    198,
+    5.25,
+    0.0
+   ],
+   [
+    85,
+    114,
+    2.146,
+    0.0
+   ],
+   [
+    85,
+    199,
+    3.201,
+    0.0
+   ],
+   [
+    85,
+    200,
+    5.815,
+    0.0
+   ],
+   [
+    85,
+    201,
+    8.123,
+    0.0
+   ],
+   [
+    86,
+    202,
+    3.104,
+    0.0
+   ],
+   [
+    86,
+    203,
+    5.685,
+    0.0
+   ],
+   [
+    86,
+    204,
+    7.771,
+    0.0
+   ],
+   [
+    87,
+    205,
+    2.557,
+    0.0
+   ],
+   [
+    87,
+    206,
+    6.159,
+    0.0
+   ],
+   [
+    87,
+    207,
+    7.823,
+    0.0
+   ],
+   [
+    88,
+    208,
+    2.802,
+    0.0
+   ],
+   [
+    88,
+    209,
+    5.733,
+    0.0
+   ],
+   [
+    89,
+    111,
+    2.61,
+    0.002
+   ],
+   [
+    90,
+    210,
+    2.564,
+    0.0
+   ],
+   [
+    90,
+    211,
+    5.989,
+    0.0
+   ],
+   [
+    91,
+    212,
+    1.955,
+    0.0
+   ],
+   [
+    91,
+    213,
+    6.19,
+    0.0
+   ],
+   [
+    91,
+    214,
+    8.139,
+    0.0
+   ],
+   [
+    92,
+    215,
+    1.569,
+    0.0
+   ],
+   [
+    92,
+    216,
+    3.997,
+    0.0
+   ],
+   [
+    93,
+    125,
+    3.418,
+    0.001
+   ],
+   [
+    94,
+    217,
+    2.616,
+    0.0
+   ],
+   [
+    94,
+    218,
+    5.191,
+    0.0
+   ],
+   [
+    95,
+    219,
+    2.674,
+    0.0
+   ],
+   [
+    95,
+    220,
+    5.244,
+    0.0
+   ],
+   [
+    95,
+    221,
+    6.824,
+    0.0
+   ],
+   [
+    96,
+    222,
+    3.858,
+    0.0
+   ],
+   [
+    96,
+    223,
+    7.512,
+    0.0
+   ],
+   [
+    97,
+    224,
+    4.16,
+    0.0
+   ],
+   [
+    97,
+    225,
+    7.583,
+    0.0
+   ],
+   [
+    97,
+    226,
+    9.978,
+    0.0
+   ],
+   [
+    98,
+    127,
+    3.335,
+    0.0
+   ],
+   [
+    98,
+    227,
+    8.183,
+    0.0
+   ],
+   [
+    99,
+    131,
+    2.728,
+    0.004
+   ],
+   [
+    100,
+    228,
+    1.347,
+    0.0
+   ],
+   [
+    100,
+    229,
+    3.459,
+    0.0
+   ],
+   [
+    101,
+    129,
+    2.009,
+    0.002
+   ],
+   [
+    102,
+    230,
+    2.123,
+    0.0
+   ],
+   [
+    102,
+    231,
+    4.129,
+    0.0
+   ],
+   [
+    103,
+    232,
+    2.109,
+    0.0
+   ],
+   [
+    103,
+    233,
+    4.548,
+    0.0
+   ],
+   [
+    104,
+    234,
+    1.269,
+    0.0
+   ],
+   [
+    104,
+    235,
+    2.939,
+    0.0
+   ],
+   [
+    105,
+    236,
+    2.676,
+    0.0
+   ],
+   [
+    105,
+    237,
+    3.922,
+    0.0
+   ],
+   [
+    105,
+    238,
+    8.811,
+    0.0
+   ],
+   [
+    106,
+    133,
+    3.473,
+    0.005
+   ],
+   [
+    107,
+    239,
+    2.684,
+    0.0
+   ],
+   [
+    108,
+    240,
+    1.471,
+    0.0
+   ],
+   [
+    108,
+    241,
+    3.761,
+    0.0
+   ],
+   [
+    109,
+    242,
+    1.104,
+    0.0
+   ],
+   [
+    109,
+    243,
+    3.611,
+    0.0
+   ],
+   [
+    110,
+    244,
+    2.754,
+    0.0
+   ],
+   [
+    111,
+    245,
+    5.529,
+    0.0
+   ],
+   [
+    111,
+    246,
+    6.548,
+    0.0
+   ],
+   [
+    112,
+    247,
+    1.763,
+    0.0
+   ],
+   [
+    113,
+    248,
+    1.889,
+    0.0
+   ],
+   [
+    114,
+    199,
+    0.947,
+    0.0
+   ],
+   [
+    114,
+    200,
+    3.553,
+    0.0
+   ],
+   [
+    114,
+    201,
+    5.862,
+    0.0
+   ],
+   [
+    115,
+    143,
+    4.234,
+    0.0
+   ],
+   [
+    115,
+    144,
+    6.129,
+    0.0
+   ],
+   [
+    116,
+    154,
+    3.447,
+    0.0
+   ],
+   [
+    116,
+    155,
+    4.768,
+    0.0
+   ],
+   [
+    117,
+    249,
+    3.855,
+    0.0
+   ],
+   [
+    118,
+    188,
+    3.607,
+    0.0
+   ],
+   [
+    118,
+    189,
+    5.275,
+    0.0
+   ],
+   [
+    119,
+    165,
+    1.059,
+    0.0
+   ],
+   [
+    119,
+    166,
+    3.877,
+    0.0
+   ],
+   [
+    119,
+    250,
+    9.468,
+    0.0
+   ],
+   [
+    120,
+    251,
+    1.29,
+    0.0
+   ],
+   [
+    120,
+    252,
+    8.062,
+    0.0
+   ],
+   [
+    120,
+    253,
+    5.316,
+    0.0
+   ],
+   [
+    121,
+    254,
+    1.55,
+    0.0
+   ],
+   [
+    121,
+    255,
+    5.509,
+    0.0
+   ],
+   [
+    121,
+    256,
+    7.894,
+    0.0
+   ],
+   [
+    122,
+    257,
+    3.177,
+    0.0
+   ],
+   [
+    122,
+    258,
+    4.561,
+    0.0
+   ],
+   [
+    123,
+    259,
+    2.659,
+    0.0
+   ],
+   [
+    124,
+    260,
+    2.895,
+    0.0
+   ],
+   [
+    124,
+    261,
+    7.709,
+    0.0
+   ],
+   [
+    125,
+    262,
+    5.288,
+    0.0
+   ],
+   [
+    125,
+    263,
+    7.892,
+    0.0
+   ],
+   [
+    126,
+    264,
+    3.696,
+    0.0
+   ],
+   [
+    126,
+    265,
+    5.523,
+    0.0
+   ],
+   [
+    126,
+    266,
+    5.565,
+    0.0
+   ],
+   [
+    127,
+    227,
+    4.853,
+    0.0
+   ],
+   [
+    127,
+    267,
+    7.266,
+    0.0
+   ],
+   [
+    128,
+    268,
+    3.534,
+    0.0
+   ],
+   [
+    128,
+    269,
+    5.304,
+    0.0
+   ],
+   [
+    129,
+    270,
+    3.467,
+    0.0
+   ],
+   [
+    130,
+    271,
+    2.537,
+    0.0
+   ],
+   [
+    130,
+    272,
+    7.102,
+    0.0
+   ],
+   [
+    131,
+    273,
+    2.657,
+    0.0
+   ],
+   [
+    132,
+    133,
+    1.894,
+    0.004
+   ],
+   [
+    133,
+    274,
+    3.801,
+    0.0
+   ],
+   [
+    134,
+    275,
+    8.86,
+    0.027
+   ],
+   [
+    135,
+    276,
+    1.416,
+    0.0
+   ]
+  ],
+  "pair_columns": [
+   "object",
+   "object",
+   "separation_arcsec",
+   "time_gap_days"
+  ],
+  "truncated": false,
+  "method": "object",
+  "how_to_recount": "keep the pairs with separation <= x and time gap <= t; Set B = Set A objects + the objects outside Set A that appear in a kept pair"
+ },
+ "timings_s": {
+  "hourly_pittgoogle": 3.89,
+  "hourly_alerce": 3.33,
+  "babamul": 0.99
+ },
+ "notes": [],
+ "now": {
+  "checked_utc": "2026-12-06T16:46:38Z",
+  "state": "daytime",
+  "message": "It is daytime at the Rubin Observatory in Chile (the Sun is 82° above the horizon); the sky is dark enough to observe from about 7 Dec 00:36 UTC.",
+  "sun_altitude_deg": 81.8,
+  "dark": false,
+  "dark_threshold_deg": -12.0,
+  "next_dark_change_utc": "2026-12-07T00:36:38Z",
+  "next_dark_change_is": "dark begins",
+  "latest_alert_utc": "2026-12-06T07:57:00Z",
+  "latest_alert_source": "Babamul",
+  "alerts_tonight_babamul": 67939,
+  "stream": {
+   "broker": "Fink",
+   "topics": 17,
+   "messages_last_hour": 0,
+   "messages_last_24h": 44304,
+   "newest_within_minutes": 1440,
+   "seconds": 8.23,
+   "note": "Fink's live LSST topics; each topic is a selection of alerts, so these are messages, not all alerts. Newest message: within 10 min / 1 h / 6 h / 1 d / 7 d, or null if none in 7 days"
+  },
+  "rubin_board": {
+   "label": "Rubin alert production (Grafana)",
+   "url": "https://grafana.slac.stanford.edu/public-dashboards/26d8f1d4d48c40e9b9d9b490b43b7943",
+   "alert_values_sum_24h": 8444475,
+   "alert_servers_up": 12,
+   "alert_servers": 12,
+   "note": "read from the board's own panels: 'Alerts in plotting interval' summed over 24 h, and how many of the alert distribution servers report up"
+  },
+  "states": {
+   "observing": "alerts in the last hour",
+   "daytime": "Sun above the horizon at the observatory",
+   "twilight": "Sun below the horizon but above -12 degrees",
+   "off": "dark at the observatory and no alert in the last hour"
+  }
+ },
+ "live_update": null,
+ "made_by": "the main run; refreshed with every main run",
+ "stale": {}
+}
