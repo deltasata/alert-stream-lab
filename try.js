@@ -1,9 +1,7 @@
 /* Alert Stream Lab. Data: data/explore.json, timings.json, latest.json (made by the pipeline's last main run).
- * Demo run: publish {"action":"try", id, start_utc, hours} on the Ably channel run-req (REST, no open connection);
- * replies with the same id appear on run-status (try_started / try_refused / try_finished / try_failed) and are read
- * from its recent history every 2 s while the run lasts. Any start day may be picked; the hourly table only gives
- * instant counts where it covers the window. Replies are only shown, never trusted beyond display; every number
- * is checked before use (finite, whole, >= 0). Last good copies of the files are kept in localStorage.
+ * This file: the window picker (end T2 or "now", and a length), the instant counts from the hourly table, and
+ * sections 3 to 5. The run itself (requests on Ably, the steps, Set B, light curves and stamps) is in run.js.
+ * Last good copies of the files are kept in localStorage.
  */
 (() => {
   const q = new URLSearchParams(location.search);
@@ -12,7 +10,6 @@
   const ABLY_KEY = 'xlh-2A.s5sX9g:drv94uAinztNiNUATA6vdo79web83N5AiLKvvD2QrbQ';   // public page key of this page's own Ably app (publish requests, read replies only); empty = not connected yet
   const REQ = 'run-req', STATUS = 'run-status';
   let ARCHIVE_START = '2026-02-12';   // first day in the alert archive (the worker's refusals may move it)
-  let workerUp = null;               // null = not checked yet
   const AH = { Authorization: 'Basic ' + btoa(ABLY_KEY || 'none'), 'X-Ably-ClientId': btoa('visitor') };
   const $ = (id) => document.getElementById(id);
 
@@ -85,12 +82,13 @@
   /* ---------- 3. picker, instant counts, visitor run ---------- */
   let MAINW = '';
   let EX = null, hours = [], hourIndex = new Map(), classes = {};
-  const sel = { day: null, hour: 0, len: 24 };
+  const sel = { now: true, day: null, hour: 0, len: 24 };
   const KINDS = ['asteroid', 'fainter_than_reference', 'dipole', 'satellite_glint'];
   const RELI = ['reliability_ge_0_9', 'reliability_0_5_to_0_9', 'reliability_lt_0_5'];
   const BANDS = ['band_u', 'band_g', 'band_r', 'band_i', 'band_z', 'band_y'];
 
-  function startUTC() { return new Date(Date.parse(sel.day + 'T00:00:00Z') + sel.hour * 3600e3); }
+  function endUTC() { return sel.now ? new Date() : new Date(Date.parse(sel.day + 'T00:00:00Z') + sel.hour * 3600e3); }
+  function startUTC() { return new Date(endUTC().getTime() - sel.len * 3600e3); }
 
   let HR = { s: 0, e: 0 };   // what the hourly table covers
   function setupPicker(ex) {
@@ -104,9 +102,11 @@
     const today = new Date().toISOString().slice(0, 10);
     $('pick-day').max = today; $('pick-day').min = ARCHIVE_START;
     $('pick-hour').innerHTML = Array.from({ length: 24 }, (_, h) => `<option value="${h}">${String(h).padStart(2, '0')}:00</option>`).join('');
-    const so = wc && Array.isArray(wc.start_on) ? wc.start_on : [];
-    sel.day = so.includes('2026-11-15') ? '2026-11-15' : (so[so.length - 1] || today);
+    sel.day = today; sel.hour = 0;
     $('pick-day').value = sel.day;
+    const nowBox = $('pick-now');
+    const syncNow = () => { sel.now = nowBox.checked; $('pick-day').disabled = sel.now; $('pick-hour').disabled = sel.now; };
+    nowBox.addEventListener('change', () => { syncNow(); update(); }); syncNow();
     const pres = [[1, '1 h'], [6, '6 h'], [24, '1 day'], [72, '3 days'], [168, '7 days'], [maxH, '15 days']];
     $('presets').innerHTML = pres.map(([h, l]) => `<button type="button" data-h="${h}">${l}</button>`).join('');
     $('presets').addEventListener('click', (e) => { const h = Number(e.target.dataset.h); if (h) { sel.len = h; $('pick-len').value = h; update(); } });
@@ -164,8 +164,8 @@
     const cs = Math.max(s.getTime(), HR.s), ce = Math.min(e.getTime(), HR.e);
     if (!(ce > cs)) {
       $('preview').innerHTML = `<div class="tile tile--wide"><h3>Alerts in your window</h3>
-        <p class="big">?<small>counted by the demo run</small></p>
-        <p class="note">${esc(when(s))} → ${esc(when(e))}<br>The instant counts come from the main run's hourly table, which covers ${HR.e ? `${esc(when(new Date(HR.s)))} → ${esc(when(new Date(HR.e)))}` : 'no days right now'}. For your window, start a demo run: it counts the alerts from scratch.</p></div>`;
+        <p class="big">?<small>counted by your run (step A00)</small></p>
+        <p class="note">${esc(when(s))} → ${esc(when(e))}<br>The instant counts come from the main run's hourly table, which covers ${HR.e ? `${esc(when(new Date(HR.s)))} → ${esc(when(new Date(HR.e)))}` : 'no days right now'}. For your window, start a run: it counts the alerts from scratch.</p></div>`;
       runState(); return;
     }
     const part = cs > s.getTime() || ce < e.getTime();
@@ -175,98 +175,17 @@
         <p class="note">${esc(when(s))} → ${esc(when(e))}<br>${fmt(t.visits)} telescope visits in ${t.hours} hours with alerts. From the last main run's hourly counts (Pitt-Google).</p></div>
       <div class="tile"><h3>What kind of alerts</h3>${rows(KINDS, t, t.alerts)}${rows(RELI, t, t.alerts, 'teal')}</div>
       <div class="tile"><h3>Colour band</h3>${rows(BANDS, t, t.alerts)}</div>`;
-    if (part) $('preview').insertAdjacentHTML('beforeend', `<p class="note">The hourly table covers only part of your window (${esc(when(new Date(cs)))} → ${esc(when(new Date(ce)))}); the demo run counts all of it.</p>`);
-    if (!t.alerts && !part) $('preview').insertAdjacentHTML('beforeend', '<p class="note warn">No alerts in this window in the hourly table. You can still start a demo run, or pick another start.</p>');
+    if (part) $('preview').insertAdjacentHTML('beforeend', `<p class="note">The hourly table covers only part of your window (${esc(when(new Date(cs)))} → ${esc(when(new Date(ce)))}); your run counts all of it.</p>`);
+    if (!t.alerts && !part) $('preview').insertAdjacentHTML('beforeend', '<p class="note warn">No alerts in this window in the hourly table. You can still start a run, or pick another window.</p>');
     runState();
   }
 
-  /* visitor run */
-  let busyUntil = 0, running = false;
-  function runState() {
-    const btn = $('run');
-    if (running) return;
-    const wait = Math.ceil((busyUntil - Date.now()) / 1000);
-    btn.disabled = !ABLY_KEY || workerUp === false || !sel.day || wait > 0;
-    if (!ABLY_KEY) $('run-msg').textContent = 'Live demo runs are not connected yet.';
-    else if (workerUp === false) $('run-msg').textContent = 'The pipeline is offline right now; please try again later.';
-    if (wait > 0) $('run-msg').textContent = `The pipeline is busy with other visitors' runs; try again in ${dur(wait)}.`;
-  }
-  setInterval(() => { if (busyUntil && Date.now() >= busyUntil) { busyUntil = 0; $('run-msg').textContent = ''; } runState(); }, 1000);
-
-  function runTry() {
-    const id = Array.from(crypto.getRandomValues(new Uint8Array(10)), (b) => 'abcdefghijklmnopqrstuvwxyz0123456789'[b % 36]).join('');
-    const body = { action: 'try', id, start_utc: startUTC().toISOString().replace('.000Z', 'Z'), hours: sel.len };
-    running = true; $('run').disabled = true; $('run-msg').textContent = 'Request sent…';
-    let done = false, poll = null;
-    const t0 = Date.now();
-    const finish = () => { done = true; running = false; clearInterval(poll); clearInterval(tick); runState(); };
-    const tick = setInterval(() => { if (!done && $('run-msg').dataset.state === 'run') $('run-msg').textContent = `Running… ${Math.round((Date.now() - t0) / 1000)} s`; }, 1000);
-    const handle = (m) => {
-      if (!m || m.id !== id || done) return;
-      if (m.event === 'try_started') { $('run-msg').dataset.state = 'run'; $('run-msg').textContent = 'Running…'; }
-      else if (m.event === 'try_refused') {
-        finish(); $('run-msg').dataset.state = '';
-        if (m.reason === 'busy' && ok(m.retry_after_s)) { busyUntil = Date.now() + m.retry_after_s * 1000; runState(); }
-        else $('run-msg').textContent = `Not run: ${String(m.reason || 'the window is not allowed')}.`;
-        if (typeof m.archive_start === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(m.archive_start)) { ARCHIVE_START = m.archive_start; $('pick-day').min = ARCHIVE_START; }
-      } else if (m.event === 'try_failed') { finish(); $('run-msg').dataset.state = ''; $('run-msg').textContent = `The run did not finish: ${String(m.reason || 'unknown reason')}. Please try again later.`; }
-      else if (m.event === 'try_finished') { finish(); $('run-msg').dataset.state = ''; $('run-msg').textContent = `Done in ${Math.round((Date.now() - t0) / 1000)} s.`; renderResult(m); }
-    };
-    const parse = (d) => { try { return typeof d === 'string' ? JSON.parse(d) : d; } catch { return null; } };
-    // replies: the newest messages on the status channel, oldest first; only this run's id is used (see handle)
-    const seen = new Set();
-    const look = async () => {
-      try {
-        const r = await fetch(`${ABLY}${STATUS}/messages?limit=25`, { headers: AH, cache: 'no-store' });
-        if (!r.ok) return;
-        const list = await r.json();
-        if (Array.isArray(list)) list.reverse().forEach((m) => { if (m && !seen.has(m.id)) { seen.add(m.id); handle(parse(m.data)); } });
-      } catch { /* try again at the next look */ }
-    };
-    fetch(`${ABLY}${REQ}/messages`, { method: 'POST', headers: { ...AH, 'Content-Type': 'application/json' }, body: JSON.stringify({ name: 'try', data: body }) })
-      .then((r) => { if (!r.ok) throw new Error(r.status); if (!done) poll = setInterval(look, 2000); })
-      .catch(() => { finish(); $('run-msg').textContent = 'Could not reach the request service. Please try again later.'; });
-    // give up after 2 minutes without an answer
-    setTimeout(async () => {
-      if (done) return;
-      await look();
-      if (!done) { finish(); $('run-msg').textContent = 'No answer within 2 minutes. The pipeline may be offline; the counts above still come from the last main run.'; }
-    }, 120000);
-  }
-
-  function renderResult(m) {
-    const a = m.A0 || {}, no = m.new_objects || {}, sa = m.set_a_cheap || {}, ts = m.timings_s || {}, w = m.window || {};
-    // checks: whole, non-negative numbers; classes add up
-    const whole = (x) => ok(x) && Math.round(x) === x;
-    const byc = Array.isArray(no.by_class) ? no.by_class.filter((c) => c && whole(c.one) && whole(c.two_or_more)) : [];
-    const sac = Array.isArray(sa.by_class) ? sa.by_class.filter((c) => c && whole(c.objects)) : [];
-    if (!whole(a.alerts) || !whole(no.objects) || !whole(sa.objects)) { $('run-msg').textContent = 'The answer failed a check, so it is not shown. Please try again.'; return; }
-    const kinds = {}; (Array.isArray(a.kinds) ? a.kinds : []).forEach((k) => { if (k && k.key && whole(k.alerts)) kinds[k.key] = k.alerts; });
-    const pre = sumWindow();
-    const s = D(w.start_utc), e = D(w.end_utc);
-    const maxNo = Math.max(1, ...byc.map((c) => c.one + c.two_or_more));
-    $('result').innerHTML = `
-      <h3 class="res">Your demo run: ${esc(when(s))} → ${esc(when(e))}</h3>
-      <p class="sub">${m.saved && !m.stale ? `<span class="tag tag--m">measured</span> Counted when this window was first run, ${esc(when(D(m.as_of_utc)))}. Windows that ended more than 8 days ago do not change, so the saved count is shown.` : m.stale ? `<span class="tag tag--old">earlier answer</span> A fresh run could not be completed, so this is the last good answer for the same window (as of ${esc(when(D(m.as_of_utc)))}). ${esc(m.note || '')}` : `<span class="tag tag--m">measured</span> Counted in a fresh run just now, in ${dur(N(ts.total))}: A0 ${dur(N(ts.A0))}, quick Set A ${dur(N(ts['A (ALeRCE)']))}.`}</p>
-      <div class="funnel">
-        <div class="tile"><h3>A0 · alerts, counted again</h3><p class="big">${fmt(a.alerts)}</p>
-          <p class="note">${fmt(a.visits)} visits. ${pre.alerts === a.alerts ? 'Same as the instant count above.' : `The instant count above says ${fmt(pre.alerts)}: the hourly table is from the last main run, this one is from now.`}</p></div>
-        <div class="tile"><h3>New objects in the window</h3><p class="big">${fmt(no.objects)}</p>
-          <p class="note">first detected in your window; ${fmt(no.with_2_or_more_detections)} seen at least twice.</p></div>
-        <div class="tile"><h3>Quick Set A</h3><p class="big">${fmt(sa.objects)}</p>
-          <p class="note">seen at least twice, and not classed as an active galaxy (AGN) or a variable star.</p></div>
-      </div>
-      <div class="preview">
-        <div class="tile"><h3>New objects by class (ALeRCE, beta)</h3><ul class="rows">${byc.map((c) => `<li><span>${esc(c.class)}</span><b>${fmt(c.one + c.two_or_more)}</b><span class="bar"><i style="--w:${(100 * (c.one + c.two_or_more)) / maxNo}%"></i></span></li>`).join('')}</ul>
-          <p class="note">${esc(no.classifier || '')}</p></div>
-        <div class="tile"><h3>Quick Set A by class</h3><ul class="rows teal">${sac.map((c) => `<li><span>${esc(c.class)}</span><b>${fmt(c.objects)}</b><span class="bar"><i style="--w:${(100 * c.objects) / Math.max(1, sa.objects)}%"></i></span></li>`).join('')}</ul>
-          <p class="note">The main run is stricter (Lasair + Sherlock's catalogue filter), so its Set A is much smaller.</p></div>
-        <div class="tile"><h3>What kind of alerts (now)</h3>${rows(KINDS, kinds, a.alerts)}${rows(BANDS, kinds, a.alerts)}</div>
-      </div>
-      ${m.differences ? `<p class="note">${esc(m.differences)}</p>` : ''}
-      <p class="stopnote"><span class="kind kind--demo">Demo run ends here</span> A demo run stops at a quick Set A. Linking (Set B) and light curves (Set C) come only from the main science run (section 4), so your window does not change them.</p>`;
-    $('result').hidden = false;
-  }
+  /* the run console (run.js) reads the window from here */
+  window.ASL = Object.assign(window.ASL || {}, {
+    ABLY, ABLY_KEY, REQ, STATUS, AH,
+    window() { return { t2: sel.now ? 'now' : `${sel.day}T${String(sel.hour).padStart(2, '0')}`, hours: sel.len, start: startUTC(), end: endUTC() }; },
+  });
+  function runState() { if (window.ASL.changed) window.ASL.changed(); }
 
   /* ---------- 4. pairs ---------- */
   function setupPairs(ex) {
@@ -351,11 +270,7 @@
     ]);
     EX = ex.d;
     renderNow(EX); renderDays(EX);
-    if (setupPicker(EX)) $('run').addEventListener('click', runTry);  // the picker works without the hourly table too
-    // up = the worker is in the presence list of the status channel
-    if (ABLY_KEY) fetch(`${ABLY}${STATUS}/presence`, { headers: AH, cache: 'no-store' }).then((r) => r.json())
-      .then((l) => { workerUp = Array.isArray(l) && l.some((p) => p && p.clientId === 'worker'); runState(); })
-      .catch(() => { workerUp = null; runState(); });
+    setupPicker(EX);  // the picker works without the hourly table too
     setupPairs(EX); renderSpeed(tm.d, lt.d);
     if (EX) {
       const stale = EX.stale && typeof EX.stale === 'object' ? Object.keys(EX.stale) : [];
@@ -367,7 +282,7 @@
       const ws = D(lt.d.window.start_utc), we = new Date(D(lt.d.window.end_utc) - 1);
       MAINW = day(ws) === day(we) ? `${day(ws)} ${ws.getUTCFullYear()} (UTC)` : `${day(ws)} to ${day(we)} ${we.getUTCFullYear()} (UTC)`;
       const c = lt.d.counts || {};
-      $('main-run-text').textContent = `Sections 3 and 4 come from the last main science run: time window ${MAINW}, ${fmt(c.A0)} alerts → Set A ${fmt(c.A)} → Set B ${fmt(c.B)}. Your demo run above does not change them.`;
+      $('main-run-text').textContent = `Sections 3 and 4 come from the last main science run: time window ${MAINW}, ${fmt(c.A0)} alerts → Set A ${fmt(c.A)} → Set B ${fmt(c.B)}. Your run above does not change them.`;
       $('pairs-window').textContent = `for its time window, ${MAINW}`;
     }
     if (lt.d && lt.d.counts) $('differ-note').textContent = `Example, the last main run: Set A ${fmt(lt.d.counts.A)} objects from ${fmt(lt.d.counts.A0)} alerts (Lasair + Sherlock). A quick run on the same day finds far more, because it skips the catalogue filter.`;

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alert Stream Lab</title>
-<meta name="description" content="A real-time alert pipeline, explained and live: pick any day and start a fresh, quick run of it.">
+<meta name="description" content="A real-time alert pipeline, explained and live: pick a time window, choose the brokers, and run the whole pipeline down to light curves and image stamps.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Alert Stream Lab: run the pipeline on any day">
-<meta property="og:description" content="How a real-time alert pipeline works, and a fresh, quick run of it for any day you pick.">
+<meta property="og:title" content="Alert Stream Lab: run the whole pipeline yourself">
+<meta property="og:description" content="How a real-time alert pipeline works, and a full run of it for the window and brokers you pick.">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="try.css">
 </head>
@@ -18,10 +18,10 @@
 <header class="hero">
   <p class="eyebrow">Alert Stream Lab · real-time pipeline · try it yourself</p>
   <h1>A flood of alerts every night. Find the few that matter.</h1>
-  <p class="lede">Every night the Rubin Observatory's LSST survey sends out alerts about anything in the sky that changed. This pipeline pulls them from six public brokers, narrows them down to new objects worth a look, links each one to its neighbours in space and time, and fetches their full data. Watch how it works, then pick any day and start a demo run yourself.</p>
+  <p class="lede">Every night the Rubin Observatory's LSST survey sends out alerts about anything in the sky that changed. This pipeline pulls them from six public brokers, narrows them down to new objects worth a look, links each one to its neighbours in space and time, and fetches their light curves and image stamps. Watch how it works, then run the whole pipeline yourself: your window, your brokers.</p>
   <div class="runs2">
-    <div class="runs2__item runs2__item--main"><span class="kind kind--main">Main science run</span><p>The full pipeline, from alerts (A0) to new objects (Set A), their neighbours (Set B) and light curves (Set C), with the strict catalogue filter. It runs by itself every day on the latest day with enough alerts. Sections 3 and 4 below show it.</p></div>
-    <div class="runs2__item runs2__item--demo"><span class="kind kind--demo">Your demo run</span><p>A quick, lighter run for any day and window you pick: it counts the alerts again (A0) and finds a quick Set A. It stops there, and it never changes the main run's numbers.</p></div>
+    <div class="runs2__item runs2__item--demo"><span class="kind kind--demo">Your run</span><p>The whole pipeline for the window you pick, with the same filters as the main science run: alerts in the window (A00), new objects (A0), Set A, their neighbours (Set B), then light curves and image stamps. You choose the brokers for Part B and Part C. Section 2.</p></div>
+    <div class="runs2__item runs2__item--main"><span class="kind kind--main">Main science run</span><p>The same pipeline runs by itself every day on the latest day with enough alerts. Sections 3 and 4 show its numbers; your run never changes them.</p></div>
   </div>
   <div class="now" id="now" hidden>
     <span class="now__pill" id="now-pill"></span>
@@ -40,13 +40,15 @@
 
   <section class="card card--accent" id="try">
     <div class="card__head">
-      <span class="kind kind--demo">Your demo run</span>
-      <h2>2 · Your window, your demo run</h2>
-      <p>Pick any start day from 12 February 2026 (the start of the alert archive), a start hour and a length (whole hours, up to 15 days). Where the main run's hourly table covers your window, the counts below update instantly; for other days the demo run counts them. The button then starts a demo run for your window: a fresh count of the alerts (A0) and a quick Set A. Linking (Set B) and light curves (Set C) run only in the main science run, so your window does not change them.</p>
+      <span class="kind kind--demo">Your run</span>
+      <h2>2 · Run the whole pipeline</h2>
+      <p>Pick the end of your window (now, or any hour since 12 February 2026, the start of the alert archive) and its length, up to 15 days. Choose the brokers, then run. Each step reports as it finishes; at the end one object of Set B is shown with its neighbours, their light curves and image stamps, and you can pick any other object from the Set B table.</p>
     </div>
+    <h3 class="sub3">Your window</h3>
     <div class="picker">
-      <label>Start day (UTC)<input type="date" id="pick-day" required></label>
-      <label>Start hour<select id="pick-hour"></select></label>
+      <label class="picker__now"><span>Window ends (T2)</span><span class="check"><input type="checkbox" id="pick-now" checked> now</span></label>
+      <label>or at (UTC)<input type="date" id="pick-day" required></label>
+      <label>Hour<select id="pick-hour"></select></label>
       <label class="picker__len">Length <output id="pick-len-out">24 h</output>
         <input type="range" id="pick-len" min="1" max="360" step="1" value="24">
       </label>
@@ -57,16 +59,43 @@
 
     <div class="preview" id="preview"></div>
 
+    <h3 class="sub3">Your settings</h3>
+    <div class="cfg">
+      <label>Look-back <i>L</i> (days)<input type="number" id="cfg-l" min="0" max="100" step="1" value="0"><small>A0 keeps objects first detected no earlier than T1 − <i>L</i>.</small></label>
+      <label>Part B broker<select id="cfg-b"></select><small id="cfg-b-note"></small></label>
+      <div class="cfg__m"><span class="cfg__lab">Part B method</span><div class="segs" id="cfg-m"></div><small>1: the objects' positions within the radius. 2: any alert of one object within the radius of any alert of the other.</small></div>
+      <label>Light curves from<select id="cfg-lc"></select><small id="cfg-lc-note"></small></label>
+      <label>Stamps from<select id="cfg-st"></select><small id="cfg-st-note"></small></label>
+    </div>
+    <p class="note" id="cfg-off"></p>
+
     <div class="runbar">
-      <button type="button" class="btn cta" id="run" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg>Start a demo run</button>
+      <button type="button" class="btn cta" id="run" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg>Run the pipeline</button>
+      <button type="button" class="btn btn--ghost" id="rerun" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2v3h-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Re-run</button>
       <span class="runbar__msg" id="run-msg" aria-live="polite"></span>
     </div>
-    <div class="result" id="result" hidden></div>
+
+    <ol class="steps" id="steps" hidden></ol>
+
+    <div class="setb" id="setb" hidden>
+      <div class="setb__head"><h3 class="res">Set B <small id="setb-count"></small></h3>
+        <div class="setb__tools">
+          <label class="check"><input type="checkbox" id="setb-x"> only objects with neighbours</label>
+          <input type="search" id="setb-find" inputmode="numeric" placeholder="object id or row" aria-label="Find an object id or row">
+          <button type="button" class="btn btn--ghost btn--s" id="setb-random">Show a random object</button>
+        </div></div>
+      <p class="note" id="setb-msg" aria-live="polite"></p>
+      <div class="tablewrap" id="setb-table"></div>
+      <div class="pager" id="setb-pager"></div>
+    </div>
+
+    <div class="objects" id="objects" hidden></div>
+    <div class="full" id="full" hidden></div>
   </section>
 
   <div class="part" id="main-run">
     <p class="part__eyebrow">Below: the main science run</p>
-    <p class="part__text" id="main-run-text">Sections 3 and 4 come from the last main science run. Your demo run above does not change them.</p>
+    <p class="part__text" id="main-run-text">Sections 3 and 4 come from the last main science run. Your run above does not change them.</p>
   </div>
 
   <section class="card" id="days">
@@ -84,7 +113,7 @@
     <div class="card__head">
       <span class="kind kind--main">Main science run</span>
       <h2>4 · Linking in space and time</h2>
-      <p>Part B keeps a new object's neighbours: anything within <i>x</i> arcseconds on the sky and <i>t</i> days in time, even if it did not pass the filter. These are the real pairs of the last main science run (names replaced by numbers), <span id="pairs-window">for its own time window</span>. Move the limits and watch the set change. The window you picked in section 2 does not change them: a demo run stops at Set A.</p>
+      <p>Part B keeps a new object's neighbours: anything within <i>x</i> arcseconds on the sky and <i>t</i> days in time, even if it did not pass the filter. These are the real pairs of the last main science run (names replaced by numbers), <span id="pairs-window">for its own time window</span>. Move the limits and watch the set change. Your run in section 2 has its own Set B, in its table.</p>
     </div>
     <div class="sliders">
       <label><span>Distance <i>x</i> <output id="px-out"></output></span><input type="range" id="px" min="0" max="10" step="0.1" value="10"></label>
@@ -114,7 +143,7 @@
         <tbody>
           <tr><td>Main science run</td><td>Pitt-Google; Lasair + Sherlock; full Parts B and C</td><td>Daily, or on a click, never twice in 3 h</td><td>Window: the latest days with enough alerts; Set A with Sherlock's catalogue filter</td></tr>
           <tr><td>Sections 3, 4 and the instant counts in section 2</td><td>Pitt-Google, ALeRCE, Babamul, Fink</td><td>Made by the last main run</td><td>Alerts per hour; ALeRCE objects by their latest detection</td></tr>
-          <tr><td>Your demo run (section 2)</td><td>Pitt-Google, counted again; ALeRCE</td><td>When you click</td><td>Your window, any day; ALeRCE objects by their first detection; a quick Set A without Sherlock</td></tr>
+          <tr><td>Your run (section 2)</td><td>Pitt-Google (A00); Lasair + Sherlock (A0, Set A); your Part B and Part C brokers</td><td>When you click</td><td>Your window and look-back; the same filters as the main run</td></tr>
         </tbody>
       </table>
     </div>
@@ -132,6 +161,7 @@
 <footer class="foot">Alert data from the public brokers Pitt-Google, ALeRCE, Lasair, Fink and Babamul. Statistics as made by the pipeline's last main run.</footer>
 
 <script src="try.js" defer></script>
+<script src="run.js" defer></script>
 <script>/* primary demo action: start the soft ring when the button is first fully in view; stop it after the first click */
 (function(){document.querySelectorAll('.cta').forEach(function(b){
   b.addEventListener('click',function(){b.classList.add('cta-done');},{once:true});
