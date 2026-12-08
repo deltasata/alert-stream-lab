@@ -292,3 +292,13 @@ select:disabled, input:disabled { opacity: .45; }
 }
 @media (prefers-reduced-motion: reduce) { .step.is-run .step__pill { animation: none; } }
 @media (max-width: 520px) { .stamps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .stamp figcaption { font-size: 10px; } }
+
+/* section 4: which run, and many pairs (2026-12-08) */
+.which { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 16px; margin: 0 0 16px; }
+.which label { display: flex; flex-direction: column; gap: 6px; font: 500 11px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); max-width: 100%; }
+.which select { letter-spacing: 0; text-transform: none; max-width: 100%; }
+.which .note { margin: 0; }
+.pairs.is-many { grid-template-columns: 1fr; }
+.scatter { margin: 0; min-width: 0; }
+.scatter canvas { display: block; }
+.scatter figcaption { margin-top: 6px; }

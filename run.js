@@ -1,6 +1,6 @@
 /* Alert Stream Lab: the run console (section 2).
  * Requests go to the Ably channel run-req (REST, no open connection): options, start, rerun, proceed, show,
- * full_download, each with its own id. Replies come on run-status; they are read from its history every 2 s while
+ * full_download, runs, pairs, each with its own id. Replies come on run-status; they are read from its history every 2 s while
  * something is running, from the time of the last message seen, and only replies with one of this page's ids are
  * used. Long lists (the Set B table, the stamps) arrive in parts. Replies are only shown: every number is checked
  * (finite, >= 0), ids must be digits, images must be plain base64 PNG.
@@ -18,7 +18,9 @@
     const m = Math.floor(s / 60), r = Math.round(s % 60);
     return m < 60 ? `${m} min${r ? ` ${r} s` : ''}` : `${Math.floor(m / 60)} h ${m % 60} min`;
   };
-  const range = (e) => (Array.isArray(e) && ok(e[0]) && ok(e[1]) ? (Math.round(e[0]) === Math.round(e[1]) ? `about ${dur(e[1])}` : `${dur(e[0])} to ${dur(e[1])}`) : '');
+  // an estimate is [low, high] seconds; step C sends {lightcurves_s, stamps_s}, added up here
+  const sumEst = (e) => { if (Array.isArray(e) || !e || typeof e !== 'object') return e; const k = [e.lightcurves_s, e.stamps_s].filter((x) => Array.isArray(x) && ok(x[0]) && ok(x[1])); return k.length ? [k.reduce((a, x) => a + x[0], 0), k.reduce((a, x) => a + x[1], 0)] : null; };
+  const range = (e0) => { const e = sumEst(e0); return Array.isArray(e) && ok(e[0]) && ok(e[1]) ? (Math.round(e[0]) === Math.round(e[1]) ? `about ${dur(e[1])}` : `${dur(e[0])} to ${dur(e[1])}`) : ''; };
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const when = (d) => `${d.getUTCDate()} ${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}, ${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')} UTC`;
   const mjd2date = (m) => new Date((m - 40587) * 86400e3);
@@ -48,7 +50,8 @@
   const cfg = { lookback_days: 0, partb_broker: 'pittgoogle', partb_method: 1, lightcurve_broker: 'babamul', stamp_broker: 'lasair' };
 
   /* ---------------------------------------------------------------- transport */
-  const mine = new Set();          // request ids sent from this page
+  const mine = new Map();          // request id sent from this page -> its action
+  const side = new Set();          // ids of section 4 requests still waiting for their answer
   const seen = new Set();          // Ably message ids already handled
   let since = 0, offset = 0, timer = null, lastHeard = 0, upAt = 0, optWait = false;
   const rid = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => 'abcdefghijklmnopqrstuvwxyz0123456789'[b % 36]).join('');
@@ -75,11 +78,11 @@
   }
   function listen() { if (!timer) { timer = setInterval(look, 2000); } }
   // listen while anything is still expected from the server
-  const needed = () => busy || optWait || (view && !view.done) || !!(run && run.full && run.full.state === 'run');
+  const needed = () => busy || optWait || side.size > 0 || (view && !view.done) || !!(run && run.full && run.full.state === 'run');
   function quiet() { if (timer && !needed()) { clearInterval(timer); timer = null; } }
   async function send(action, fields) {
     const id = rid();
-    mine.add(id);
+    mine.set(id, action);
     if (!since) since = Date.now() + offset - 5000;
     const body = { action, id, ...fields };
     const r = await fetch(`${A.ABLY}${A.REQ}/messages`, { method: 'POST', headers: { ...A.AH, 'Content-Type': 'application/json' }, body: JSON.stringify({ name: action, data: body }) });
@@ -210,10 +213,20 @@
     try { await send('full_download', { run: run.name }); } catch { run.full = null; renderFull(); status('Could not reach the request service. Please try again later.', 'warn'); }
   }
   function endBusy() { busy = false; changed(); quiet(); }
+  // section 4 (try.js) asks for the list of runs and for one run's pairs; the answers go to A.onPairs
+  A.ask = async (action, fields) => { const id = await send(action, fields); side.add(id); setTimeout(() => { side.delete(id); quiet(); }, 120000); return id; };
+  function toPairs(m, own) { if (A.onPairs) { try { A.onPairs(m, own); } catch { /* section 4 only */ } } }
 
   /* ---------------------------------------------------------------- replies */
   function handle(m) {
-    const ev = m.event;
+    const ev = m.event, act = mine.get(m.id);
+    // section 4: the run list and pairs; a run's own pairs come with its start/rerun/proceed id, right after its Set B
+    if (act === 'runs' || act === 'pairs') {
+      if (ev === 'pairs' && !(Number.isInteger(m.part) && m.part < m.parts)) side.delete(m.id);
+      if (ev !== 'pairs') side.delete(m.id);
+      toPairs(m, false); quiet(); return;
+    }
+    if (ev === 'pairs') { toPairs(m, true); return; }
     if (ev === 'options') { if (m.partb_brokers && m.defaults) { OPT = m; const d = m.defaults; ['lookback_days', 'partb_broker', 'partb_method', 'lightcurve_broker', 'stamp_broker'].forEach((k) => { if (d[k] != null && !run) cfg[k] = k === 'partb_method' || k === 'lookback_days' ? Number(d[k]) : d[k]; }); renderForm(); } optWait = false; quiet(); return; }
     if (ev === 'run_started') {
       const prev = run && run.name ? run : null;
@@ -234,13 +247,23 @@
       status(`Step ${m.step}: ${STEP_NAME[m.step] || ''}…`);
       return;
     }
-    if (ev === 'step_progress') { if (st) { st.elapsed = m.elapsed_s; renderSteps(); } return; }
+    if (ev === 'step_progress') {
+      if (m.step === 'full' && run.full) { if (m.estimate_s) run.full.est = m.estimate_s; renderFull(); return; }
+      if (st) { st.elapsed = m.elapsed_s; if (m.estimate_s) st.est = m.estimate_s; renderSteps(); } return;
+    }
     if (ev === 'step_done') {
       if (st) { Object.assign(st, { state: 'done', summary: m.summary || {} }); }
       if (m.step === 'A00' && m.window) run.window = m.window;
       renderSteps(); return;
     }
     if (ev === 'needs_confirmation') { if (st) st.state = 'ask'; run.confirm = m; endBusy(); status('Step B needs your go-ahead.', 'warn'); renderSteps(); return; }
+    if ((ev === 'refused' || ev === 'failed') && act === 'show') {
+      if (view) { view.done = true; if (!view.object_id) view = null; renderView(); }
+      if (run.steps.C && run.steps.C.state === 'run') run.steps.C = { state: 'wait' };
+      $('setb-msg').textContent = ev === 'failed' ? 'The object could not be fetched. Please try again later.' : String(m.reason || 'Not shown.');
+      renderSteps(); quiet(); return;
+    }
+    if ((ev === 'refused' || ev === 'failed') && act === 'full_download') { run.full = { state: ev, reason: ev === 'failed' ? 'The download stopped with an error. Please try again later.' : m.reason }; renderFull(); quiet(); return; }
     if (ev === 'refused') {
       if (m.step === 'show') { if (view) { view = null; renderView(); } $('setb-msg').textContent = String(m.reason || 'Not shown.'); quiet(); return; }
       if (m.step === 'full') { run.full = { state: 'refused', reason: m.reason }; renderFull(); quiet(); return; }
@@ -281,7 +304,7 @@
     if (ev === 'object_stamps') {
       if (!view || !isId(m.object_id)) return;
       const o = view.objects[m.object_id] = view.objects[m.object_id] || { stamps: {} };
-      o.alerts_total = m.alerts_total; o.alerts_shown = m.alerts_shown;
+      o.alerts_total = m.alerts_total; o.alerts_shown = m.alerts_shown; if (m.note) o.stamp_note = m.note;
       if (Number.isInteger(m.part) && Array.isArray(m.items)) o.stamps[m.part] = m.items;
       renderView(); return;
     }
@@ -290,6 +313,7 @@
       run.steps.C = { state: 'done', summary: { seconds: m.seconds, objects: Array.isArray(m.shown) ? m.shown.length : null } };
       renderSteps(); renderView(); quiet(); return;
     }
+    if (ev === 'not_found' && act !== 'show') return;
     if (ev === 'not_found') { if (view && !view.object_id) { view = null; renderView(); } $('setb-msg').textContent = String(m.reason || 'Not in Set B.'); quiet(); return; }
     if (ev === 'offer_full_download') {
       run.offer = { objects: m.objects, estimate: m.estimate || {} };
@@ -302,24 +326,26 @@
 
   /* ---------------------------------------------------------------- drawing: steps */
   const tile = (title, big, sub, body = '') => `<div class="tile"><h3>${title}</h3>${big ? `<p class="big">${big}</p>` : ''}${sub ? `<p class="note">${sub}</p>` : ''}${body}</div>`;
+  const cap = (t) => { const x = String(t || ''); return x.charAt(0).toUpperCase() + x.slice(1); };
   const bars = (pairs, total, cls = '') => `<ul class="rows ${cls}">${pairs.map(([k, v]) => `<li><span>${esc(k)}</span><b>${fmt(v)}</b><span class="bar"><i style="--w:${total ? (100 * v) / total : 0}%"></i></span></li>`).join('')}</ul>`;
 
   function stepBody(s, x) {
     const u = x.summary || {};
     if (s === 'A00') {
-      const w = run.window;
-      return `<div class="steps__tiles">${tile('Alerts in the window', fmt(u.alerts), `${fmt(u.objects)} objects · ${fmt(u.visits)} visits${ok(u.asteroid_alerts) ? ` · ${fmt(u.asteroid_alerts)} asteroid alerts` : ''}`)}
-        ${tile('Window', '', w ? `${esc(when(new Date(w.t1_utc + 'Z')))} → ${esc(when(new Date(w.t2_utc + 'Z')))}` : '', `<p class="note">Read from Pitt-Google's archive in ${dur(u.seconds)} (${gib(u.bigquery_gib)}).${u.bigquery_month && ok(u.bigquery_month.left_gib) ? ` This month's query allowance: ${gib(u.bigquery_month.left_gib)} of ${gib(u.bigquery_month.limit_gib)} left.` : ''}</p>`)}</div>`;
+      const w = run.window, off = u.available === false;
+      return `<div class="steps__tiles">${off ? tile('Alerts in the window', 'not available', esc(u.note || 'Pitt-Google could not answer; the run goes on without these totals.')) : tile('Alerts in the window', fmt(u.alerts), `${fmt(u.objects)} objects · ${fmt(u.visits)} visits${ok(u.asteroid_alerts) ? ` · ${fmt(u.asteroid_alerts)} asteroid alerts` : ''}`)}
+        ${tile('Window', '', w ? `${esc(when(new Date(w.t1_utc + 'Z')))} → ${esc(when(new Date(w.t2_utc + 'Z')))}` : '', off ? '' : `<p class="note">Read from Pitt-Google's archive in ${dur(u.seconds)} (${gib(u.bigquery_gib)}).${u.bigquery_month && ok(u.bigquery_month.left_gib) ? ` This month's query allowance: ${gib(u.bigquery_month.left_gib)} of ${gib(u.bigquery_month.limit_gib)} left.` : ''}${u.note ? ` ${esc(cap(u.note))}${/[.!?]$/.test(u.note) ? '' : '.'}` : ''}</p>`)}</div>`;
     }
     if (s === 'A0') {
       const c = u.by_sherlock_class && typeof u.by_sherlock_class === 'object' ? Object.entries(u.by_sherlock_class).filter(([, v]) => ok(v)).sort((a, b) => b[1] - a[1]) : [];
-      return `<div class="steps__tiles">${tile('New objects (A0)', fmt(u.objects), `first detected in the window${ok(u.lookback_days) && u.lookback_days > 0 ? `, or up to ${fmt(u.lookback_days)} days before it` : ''}. ${fmt(u.a00_not_in_a0)} objects of A00 were first seen earlier. From Lasair, ${dur(u.seconds)}.`)}
+      const cn = u.count && typeof u.count === 'object' ? u.count : null;
+      return `<div class="steps__tiles">${tile('New objects (A0)', fmt(u.objects), `first detected in the window${ok(u.lookback_days) && u.lookback_days > 0 ? `, or up to ${fmt(u.lookback_days)} days before it` : ''}.${ok(u.a00_not_in_a0) ? ` ${fmt(u.a00_not_in_a0)} objects of A00 were first seen earlier.` : ''} From ${esc(u.broker || 'Lasair')}, ${dur(u.seconds)}.${cn && cn.broker ? ` Alerts per object counted by ${esc(cn.broker)}${ok(cn.seconds) ? ` in ${dur(cn.seconds)}` : ''}${cn.rule ? `: ${esc(cn.rule)}` : ''}.${cn.note ? ` ${esc(cap(cn.note))}.` : ''}` : ''}`)}
         <div class="tile"><h3>By Sherlock class</h3>${bars(c, Math.max(1, ...c.map((r) => r[1])))}</div></div>`;
     }
     if (s === 'A') {
       const rm = Array.isArray(u.removed_by_filter) ? u.removed_by_filter.filter((r) => r && ok(r.removed)) : [];
       const fl = Array.isArray(u.filters) ? u.filters : [];
-      return `<div class="steps__tiles">${tile('Set A', fmt(u.objects), `${esc(u.made_by || '')}.${ok(u.not_seen_no_sherlock_row) ? ` ${fmt(u.not_seen_no_sherlock_row)} objects of A0 have no Sherlock row yet and are not in Set A.` : ''}`)}
+      return `<div class="steps__tiles">${tile('Set A', fmt(u.objects), `${esc(u.made_by || '')}.${ok(u.kept_without_sherlock_row) ? ` ${fmt(u.kept_without_sherlock_row)} of them have no Sherlock row yet and are kept as "no class".` : ok(u.not_seen_no_sherlock_row) ? ` ${fmt(u.not_seen_no_sherlock_row)} objects of A0 have no Sherlock row yet and are not in Set A.` : ''}`)}
         <div class="tile"><h3>The filters</h3><ul class="plain">${fl.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>${rm.length ? `<h3 class="mt">Removed by each filter</h3>${bars(rm.map((r) => [r.filter, r.removed]), Math.max(1, ...rm.map((r) => r.removed)), 'teal')}` : ''}</div></div>`;
     }
     if (s === 'B') {
@@ -418,7 +444,7 @@
   function stampsHTML(o) {
     const parts = Object.keys(o.stamps).map(Number).sort((a, b) => a - b);
     const items = parts.flatMap((k) => o.stamps[k]).filter((s) => s && typeof s === 'object');
-    if (!items.length) return o.alerts_total != null ? '<p class="note">No stamps for this object.</p>' : '<p class="note">Stamps are on their way…</p>';
+    if (!items.length) return o.alerts_total != null || o.stamp_note ? `<p class="note">${esc(o.stamp_note || 'No stamps for this object.')}</p>` : '<p class="note">Stamps are on their way…</p>';
     return `<p class="note">${fmt(o.alerts_shown)} of ${fmt(o.alerts_total)} alerts${o.alerts_total > o.alerts_shown ? ': the first detection and the most recent ones' : ''}. Each strip: science · template · difference, north up.</p>
       <div class="stamps">${items.map((s) => {
         const t = Number.isFinite(s.mjd_tai) ? mjd2date(s.mjd_tai) : null;
@@ -478,7 +504,7 @@
       upAt = Array.isArray(l) && l.some((p) => p && p.clientId === 'worker') ? 1 : -1;
     } catch { upAt = 0; }
     changed();
-    if (upAt === 1) { optWait = true; try { await send('options', {}); } catch { optWait = false; } }
+    if (upAt === 1) { optWait = true; try { await send('options', {}); } catch { optWait = false; } try { await A.ask('runs', {}); } catch { /* section 4 keeps the main run */ } }
   }
   main();
 })();

@@ -111,10 +111,11 @@
 
   <section class="card" id="pairs">
     <div class="card__head">
-      <span class="kind kind--main">Main science run</span>
+      <span class="kind kind--main" id="pairs-kind">Main science run</span>
       <h2>4 · Linking in space and time</h2>
-      <p>Part B keeps a new object's neighbours: anything within <i>x</i> arcseconds on the sky and <i>t</i> days in time, even if it did not pass the filter. These are the real pairs of the last main science run (names replaced by numbers), <span id="pairs-window">for its own time window</span>. Move the limits and watch the set change. Your run in section 2 has its own Set B, in its table.</p>
+      <p>Part B keeps a new object's neighbours: anything within <i>x</i> arcseconds on the sky and <i>t</i> days in time, even if it did not pass the filter. These are the real pairs of one run (names replaced by numbers), <span id="pairs-window">for its own time window</span>. By default it is the last main science run; when your run in section 2 finishes its Part B, it is yours; or choose any recent run below. Move the limits and watch the set change.</p>
     </div>
+    <div class="which" id="pairs-which" hidden><label>Which run?<select id="pairs-run"><option value="main">Last main run (default)</option></select></label><p class="note" id="pairs-msg" aria-live="polite"></p></div>
     <div class="sliders">
       <label><span>Distance <i>x</i> <output id="px-out"></output></span><input type="range" id="px" min="0" max="10" step="0.1" value="10"></label>
       <label><span>Time gap <i>t</i> <output id="pt-out"></output></span><input type="range" id="pt" min="0" max="100" step="1" value="100"></label>
